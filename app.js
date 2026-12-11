@@ -1,100 +1,102 @@
 
-// ==========================================
-// JOLS MEDIX - MAIN JAVASCRIPT
-// ==========================================
+/* =====================================================
+   JOLS MEDIX — MAIN WEBSITE SCRIPT
+   ===================================================== */
 
-// 1. SUPABASE CONFIGURATION
-
+/* 1. SUPABASE CONFIGURATION
+   Replace both placeholders with your own Supabase details.
+*/
 const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-const supabaseClient =
-  SUPABASE_URL.startsWith("https://") &&
+let supabaseClient = null;
+
+if (
+  window.supabase &&
+  SUPABASE_URL !== "YOUR_SUPABASE_PROJECT_URL" &&
   SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY"
-    ? window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-      )
-    : null;
+) {
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+}
 
+/* 2. BUSINESS SETTINGS
+   Replace the WhatsApp number with your real business number.
+   Use country code, without +, spaces or leading zero.
+   Example Nigeria: 2348012345678
+*/
+const WHATSAPP_NUMBER = "2340000000000";
 
-// ==========================================
-// 2. PRODUCT CATALOGUE
-// Add more products by adding objects below.
-// ==========================================
-
+/* 3. PRODUCT CATALOG
+   Replace sample prices, descriptions and images with actual details.
+   Set price to null if you do not want to display a price yet.
+*/
 const products = [
   {
     id: "lungitox",
     name: "Lungitox (Smokers Pride)",
-    category: "HERBAL TEA",
+    category: "PRODUCT COLLECTION",
     size: "30 Tea Bags",
-    price: 0,
-    image: "images/lungitox.jpg",
-    description: "Add the verified product description here."
+    description: "Explore the Lungitox product from the JOLS MEDIX collection.",
+    price: null,
+    image: "images/lungitox.jpg"
   },
-
   {
     id: "eu-tea",
     name: "EU Tea (Eliminate Ulcer)",
-    category: "HERBAL POWDER",
+    category: "PRODUCT COLLECTION",
     size: "150g",
-    price: 0,
-    image: "images/eu-tea.jpg",
-    description: "Add the verified product description here."
+    description: "Discover EU Tea from the JOLS MEDIX product range.",
+    price: null,
+    image: "images/eu-tea.jpg"
   },
-
   {
-    id: "product-three",
-    name: "Product Three",
+    id: "product-3",
+    name: "JOLS MEDIX Product 3",
     category: "PRODUCT COLLECTION",
-    size: "Enter size",
-    price: 0,
-    image: "images/product-3.jpg",
-    description: "Add your third product information here."
+    size: "Product size",
+    description: "Add the correct product information here.",
+    price: null,
+    image: "images/product-3.jpg"
   },
-
   {
-    id: "product-four",
-    name: "Product Four",
+    id: "product-4",
+    name: "JOLS MEDIX Product 4",
     category: "PRODUCT COLLECTION",
-    size: "Enter size",
-    price: 0,
-    image: "images/product-4.jpg",
-    description: "Add your fourth product information here."
+    size: "Product size",
+    description: "Add the correct product information here.",
+    price: null,
+    image: "images/product-4.jpg"
   },
-
   {
-    id: "product-five",
-    name: "Product Five",
+    id: "product-5",
+    name: "JOLS MEDIX Product 5",
     category: "PRODUCT COLLECTION",
-    size: "Enter size",
-    price: 0,
-    image: "images/product-5.jpg",
-    description: "Add your fifth product information here."
+    size: "Product size",
+    description: "Add the correct product information here.",
+    price: null,
+    image: "images/product-5.jpg"
   },
-
   {
-    id: "product-six",
-    name: "Product Six",
+    id: "product-6",
+    name: "JOLS MEDIX Product 6",
     category: "PRODUCT COLLECTION",
-    size: "Enter size",
-    price: 0,
-    image: "images/product-6.jpg",
-    description: "Add your sixth product information here."
+    size: "Product size",
+    description: "Add the correct product information here.",
+    price: null,
+    image: "images/product-6.jpg"
   }
 ];
 
-
-// ==========================================
-// 3. DISPLAY PRODUCTS
-// ==========================================
-
-const productGrid = document.querySelector("#product-grid");
-const productSelect = document.querySelector("#product-select");
+/* 4. SMALL HELPERS */
+const byId = (id) => document.getElementById(id);
 
 function formatPrice(price) {
-  if (!price) return "PRICE TO BE CONFIRMED";
+  if (price === null || price === undefined || price === "") {
+    return "Contact for price";
+  }
 
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
@@ -103,418 +105,315 @@ function formatPrice(price) {
   }).format(price);
 }
 
-function displayProducts() {
-  productGrid.innerHTML = "";
+/* 5. DISPLAY PRODUCT CARDS AND ORDER OPTIONS */
+function renderProducts() {
+  const grid = byId("product-grid");
+  const select = byId("product-select");
+  const count = byId("product-count");
 
-  productSelect.innerHTML =
-    '<option value="">Choose a product</option>';
+  if (!grid || !select || !count) return;
 
-  products.forEach((product, index) => {
+  grid.innerHTML = "";
+  select.innerHTML = '<option value="">Select a product</option>';
 
+  products.forEach((product) => {
     const card = document.createElement("article");
     card.className = "product-card";
 
-    const image = document.createElement("div");
-    image.className = "product-image";
+    const imageWrap = document.createElement("div");
+    imageWrap.className = "product-image";
 
-    const img = document.createElement("img");
-    img.src = product.image;
-    img.alt = product.name;
-    img.loading = "lazy";
-
-    img.onerror = () => {
-      image.classList.add("image-unavailable");
-      img.style.display = "none";
-      image.dataset.placeholder = product.name;
+    const image = document.createElement("img");
+    image.src = product.image;
+    image.alt = product.name;
+    image.loading = "lazy";
+    image.onerror = () => {
+      image.style.display = "none";
+      imageWrap.style.background = "#e9e8df";
     };
 
-    const number = document.createElement("span");
-    number.className = "product-number";
-    number.textContent =
-      `PRODUCT ${String(index + 1).padStart(2, "0")}`;
-
-    image.append(img, number);
+    imageWrap.appendChild(image);
 
     const info = document.createElement("div");
     info.className = "product-info";
 
     const category = document.createElement("span");
-    category.className = "eyebrow";
+    category.className = "product-category";
     category.textContent = product.category;
 
-    const title = document.createElement("h3");
-    title.textContent = product.name;
+    const heading = document.createElement("h3");
+    heading.textContent = product.name;
 
-    const size = document.createElement("p");
-    size.textContent = product.size;
+    const description = document.createElement("p");
+    description.textContent = `${product.description} ${product.size ? "Size: " + product.size : ""}`;
 
-    const price = document.createElement("div");
+    const bottom = document.createElement("div");
+    bottom.className = "product-bottom";
+
+    const price = document.createElement("span");
     price.className = "product-price";
     price.textContent = formatPrice(product.price);
 
-    const description = document.createElement("p");
-    description.textContent = product.description;
-
-    const button = document.createElement("a");
-    button.className = "product-order";
-    button.href = "#order";
-    button.textContent = "ORDER THIS PRODUCT →";
-
-    button.addEventListener("click", () => {
-      productSelect.value = product.id;
+    const orderButton = document.createElement("button");
+    orderButton.type = "button";
+    orderButton.className = "product-order";
+    orderButton.textContent = "Order now";
+    orderButton.addEventListener("click", () => {
+      select.value = product.id;
+      byId("order").scrollIntoView({ behavior: "smooth" });
     });
 
-    info.append(
-      category,
-      title,
-      size,
-      price,
-      description,
-      button
-    );
-
-    card.append(image, info);
-    productGrid.appendChild(card);
+    bottom.append(price, orderButton);
+    info.append(category, heading, description, bottom);
+    card.append(imageWrap, info);
+    grid.appendChild(card);
 
     const option = document.createElement("option");
     option.value = product.id;
     option.textContent = product.name;
-
-    productSelect.appendChild(option);
+    select.appendChild(option);
   });
 
-  document.querySelector("#product-count").textContent =
-    `${products.length} PRODUCTS`;
+  count.textContent = `${products.length} products`;
 }
 
-displayProducts();
+/* 6. HERO SLIDESHOW */
+function setupSlideshow() {
+  const slides = Array.from(document.querySelectorAll(".hero-slide"));
+  const dots = Array.from(document.querySelectorAll(".slide-dot"));
+  const previous = document.querySelector(".slide-prev");
+  const next = document.querySelector(".slide-next");
 
+  if (!slides.length) return;
 
-// ==========================================
-// 4. MOBILE NAVIGATION
-// ==========================================
+  let currentSlide = 0;
+  let slideshowTimer;
 
-const menuToggle = document.querySelector("#menu-toggle");
-const nav = document.querySelector(".header nav");
+  function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
 
-menuToggle.addEventListener("click", () => {
-  nav.classList.toggle("active");
-});
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === currentSlide);
+    });
 
-nav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("active");
-  });
-});
-
-
-// ==========================================
-// 5. ORDER SUBMISSION
-// ==========================================
-
-const orderForm = document.querySelector("#order-form");
-const formMessage = document.querySelector("#form-message");
-
-orderForm.addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (!supabaseClient) {
-    formMessage.textContent =
-      "Connect your Supabase credentials before accepting orders.";
-    return;
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentSlide);
+    });
   }
 
-  const data = new FormData(orderForm);
-
-  const selectedProduct = products.find(
-    product => product.id === data.get("product")
-  );
-
-  if (!selectedProduct) {
-    formMessage.textContent = "Please select a valid product.";
-    return;
+  function startSlideshow() {
+    clearInterval(slideshowTimer);
+    slideshowTimer = setInterval(() => {
+      showSlide(currentSlide + 1);
+    }, 5000);
   }
 
-  const order = {
-    customer_name: String(data.get("customer_name")).trim(),
-    phone: String(data.get("phone")).trim(),
-    address: String(data.get("address")).trim(),
-    city: String(data.get("city")).trim(),
-    product_name: selectedProduct.name,
-    quantity: Number(data.get("quantity")),
-    note: String(data.get("note") || "").trim(),
-    payment_method: "cash_on_delivery",
-    notification_consent:
-      data.get("notification_consent") === "on",
-    status: "pending"
-  };
-
-  const button = orderForm.querySelector(".submit-btn");
-
-  button.disabled = true;
-  button.textContent = "PROCESSING ORDER...";
-
-  const { error } = await supabaseClient
-    .from("orders")
-    .insert(order);
-
-  button.disabled = false;
-  button.textContent = "SUBMIT MY ORDER →";
-
-  if (error) {
-    console.error(error);
-    formMessage.textContent =
-      "Order submission failed. Please try again.";
-    return;
-  }
-
-  orderForm.reset();
-
-  formMessage.textContent =
-    "Thank you! Your order request has been received. We will contact you for confirmation.";
-});
-
-
-// ==========================================
-// 6. NOTIFICATION SYSTEM
-// ==========================================
-
-const toast = document.querySelector("#order-toast");
-
-const toastHeading =
-  document.querySelector("#toast-heading");
-
-const toastMessage =
-  document.querySelector("#toast-message");
-
-const toastTime =
-  document.querySelector("#toast-time");
-
-let toastTimeout;
-
-function showToast(title, message, time) {
-
-  toastHeading.textContent = title;
-  toastMessage.textContent = message;
-  toastTime.textContent = time;
-
-  toast.hidden = false;
-
-  clearTimeout(toastTimeout);
-
-  toastTimeout = setTimeout(() => {
-    toast.hidden = true;
-  }, 6500);
-}
-
-document.querySelector("#toast-close")
-  .addEventListener("click", () => {
-    toast.hidden = true;
-    clearTimeout(toastTimeout);
+  previous?.addEventListener("click", () => {
+    showSlide(currentSlide - 1);
+    startSlideshow();
   });
 
+  next?.addEventListener("click", () => {
+    showSlide(currentSlide + 1);
+    startSlideshow();
+  });
 
-// ==========================================
-// 7. AUTOMATED PROMOTIONAL NOTIFICATIONS
-// These are NOT fake purchase notifications.
-// ==========================================
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showSlide(index);
+      startSlideshow();
+    });
+  });
 
-const promotionalMessages = [
-  {
-    title: "Welcome to JOLS MEDIX",
-    message: "Discover our growing herbal product collection.",
-    time: "Explore our collection"
-  },
-  {
-    title: "Free Delivery",
-    message: "Free delivery is available in eligible locations.",
-    time: "JOLS MEDIX"
-  },
-  {
-    title: "Payment on Delivery",
-    message: "Place your order and pay when it arrives.",
-    time: "Convenient shopping"
-  },
-  {
-    title: "Explore Lungitox",
-    message: "Discover our Lungitox product presentation.",
-    time: "Featured collection"
-  },
-  {
-    title: "Discover EU Tea",
-    message: "Explore the EU Tea product information.",
-    time: "View product details"
-  }
-];
+  document.querySelectorAll("[data-slide-product]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const productId = link.dataset.slideProduct;
+      const select = byId("product-select");
 
-let promoIndex = 0;
+      if (select) select.value = productId;
+    });
+  });
 
-function showPromo() {
-  const message = promotionalMessages[promoIndex];
-
-  showToast(
-    message.title,
-    message.message,
-    message.time
-  );
-
-  promoIndex =
-    (promoIndex + 1) % promotionalMessages.length;
+  showSlide(0);
+  startSlideshow();
 }
 
-function schedulePromo() {
-  const delay = 22000 + Math.random() * 18000;
+/* 7. MOBILE NAVIGATION */
+function setupMobileMenu() {
+  const toggle = byId("menu-toggle");
+  const nav = byId("main-nav");
 
-  setTimeout(() => {
-    if (toast.hidden) {
-      showPromo();
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+/* 8. ORDER FORM */
+function setupOrderForm() {
+  const form = byId("order-form");
+  const message = byId("form-message");
+  const submitButton = form?.querySelector(".submit-btn");
+
+  if (!form || !message || !submitButton) return;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    message.textContent = "";
+    message.className = "form-message";
+
+    if (!form.reportValidity()) return;
+
+    if (!supabaseClient) {
+      message.textContent =
+        "The order system is not connected yet. Please contact JOLS MEDIX directly.";
+      message.classList.add("error");
+      return;
     }
 
-    schedulePromo();
-  }, delay);
-}
+    const formData = new FormData(form);
+    const productId = formData.get("product_id");
+    const product = products.find((item) => item.id === productId);
+    const quantity = Number(formData.get("quantity"));
 
-setTimeout(showPromo, 9000);
-schedulePromo();
+    if (!product) {
+      message.textContent = "Please select a valid product.";
+      message.classList.add("error");
+      return;
+    }
 
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
+      message.textContent = "Please enter a quantity between 1 and 50.";
+      message.classList.add("error");
+      return;
+    }
 
-// ==========================================
-// 8. REAL RECENT-ORDER NOTIFICATIONS
-// Only customers who opted in are displayed.
-// ==========================================
+    const order = {
+      customer_name: String(formData.get("customer_name")).trim(),
+      phone: String(formData.get("phone")).trim(),
+      email: String(formData.get("email") || "").trim() || null,
+      state: String(formData.get("state")).trim(),
+      city: String(formData.get("city")).trim(),
+      address: String(formData.get("address")).trim(),
+      product_id: product.id,
+      product_name: product.name,
+      quantity,
+      payment_method: String(formData.get("payment_method")),
+      status: "pending"
+    };
 
-let displayedOrders = new Set();
-let realOrders = [];
-let orderCursor = 0;
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
 
-function timeAgo(date) {
-  const minutes = Math.max(
-    1,
-    Math.floor((Date.now() - new Date(date).getTime()) / 60000)
-  );
+    try {
+      const { error } = await supabaseClient
+        .from("orders")
+        .insert([order]);
 
-  if (minutes < 60) {
-    return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
-  }
+      if (error) throw error;
 
-  const hours = Math.floor(minutes / 60);
+      message.textContent =
+        "Your order has been submitted successfully. JOLS MEDIX will contact you to confirm the details.";
+      message.classList.add("success");
 
-  if (hours < 24) {
-    return `${hours} hour${hours === 1 ? "" : "s"} ago`;
-  }
-
-  return `${Math.floor(hours / 24)} days ago`;
-}
-
-async function fetchRealOrders() {
-  if (!supabaseClient) return;
-
-  const { data, error } = await supabaseClient
-    .from("public_order_notifications")
-    .select("id, first_name, city, product_name, quantity, created_at")
-    .order("created_at", { ascending: false })
-    .limit(20);
-
-  if (error) {
-    console.error("Notification loading failed:", error);
-    return;
-  }
-
-  realOrders = (data || []).filter(
-    order => !displayedOrders.has(order.id)
-  );
-
-  orderCursor = 0;
-}
-
-function showRealOrder() {
-  if (toast.hidden === false) return;
-
-  if (!realOrders.length || orderCursor >= realOrders.length) {
-    fetchRealOrders();
-    return;
-  }
-
-  const order = realOrders[orderCursor++];
-
-  displayedOrders.add(order.id);
-
-  const name = order.first_name || "A customer";
-  const city = order.city || "Nigeria";
-
-  showToast(
-    "Recent Order Submitted",
-    `${name} from ${city} submitted an order for ${order.quantity} × ${order.product_name}.`,
-    timeAgo(order.created_at)
-  );
-}
-
-if (supabaseClient) {
-  fetchRealOrders();
-
-  setTimeout(showRealOrder, 14000);
-
-  setInterval(showRealOrder, 42000);
-
-  setInterval(fetchRealOrders, 90000);
-}
-
-
-// ==========================================
-// 9. LOAD CUSTOMER REVIEWS
-// ==========================================
-
-async function loadReviews() {
-  if (!supabaseClient) return;
-
-  const { data, error } = await supabaseClient
-    .from("reviews")
-    .select("customer_name, rating, review_text")
-    .eq("approved", true)
-    .order("created_at", { ascending: false })
-    .limit(6);
-
-  if (error) {
-    console.warn("Reviews unavailable:", error.message);
-    return;
-  }
-
-  const reviewGrid = document.querySelector("#review-grid");
-  reviewGrid.replaceChildren();
-
-  if (!data.length) {
-    reviewGrid.textContent =
-      "Approved customer reviews will appear here.";
-    return;
-  }
-
-  data.forEach(review => {
-    const card = document.createElement("article");
-    card.className = "review-card";
-
-    const stars = document.createElement("div");
-    stars.className = "stars";
-    stars.textContent = "★".repeat(
-      Math.max(0, Math.min(5, review.rating))
-    );
-
-    const text = document.createElement("p");
-    text.textContent = review.review_text;
-
-    const name = document.createElement("strong");
-    name.textContent = review.customer_name;
-
-    card.append(stars, text, name);
-    reviewGrid.appendChild(card);
+      form.reset();
+      byId("product-quantity").value = "1";
+    } catch (error) {
+      console.error("Order submission error:", error);
+      message.textContent =
+        "We could not submit your order right now. Please try again or contact us on WhatsApp.";
+      message.classList.add("error");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit my order";
+    }
   });
 }
 
-loadReviews();
+/* 9.  ACTIVITY NOTIFICATIONS
+    Keep the visible ACTIVITY label in the HTML.
+*/
+function setupActivity() {
+  const toast = byId("activity-toast");
+  const closeButton = byId("toast-close");
 
+  if (!toast) return;
 
-// ==========================================
-// 10. FOOTER YEAR
-// ==========================================
+  const visitor = [
+    { name: "visitor", city: "Abuja", quantity: 3, product: "Lungitox" },
+    { name: "visitor", city: "Port Harcourt", quantity: 2, product: "EU Tea" },
+    { name: "visitor", city: "Calabar", quantity: 1, product: "Lungitox" },
+    { name: "visitor", city: "Lagos", quantity: 2, product: "EU Tea" },
+    { name: "visitor", city: "Enugu", quantity: 1, product: "Lungitox" },
+    { name: "visitor", city: "Ibadan", quantity: 4, product: "EU Tea" }
+  ];
 
-document.querySelector("#year").textContent =
-  new Date().getFullYear();
+  let current = 0;
+  let showTimer;
+  let nextTimer;
+
+  function hideToast() {
+    toast.classList.remove("show");
+  }
+
+  function showSample() {
+    const sample = samples[current];
+
+    byId("toast-avatar").textContent = "J";
+    byId("toast-heading").textContent = "Example order activity";
+    byId("toast-message").textContent =
+      `${sample.quantity} × ${sample.product} · ${sample.city}`;
+    byId("toast-time").textContent = "Illustrative sample — not a real order";
+
+    toast.classList.add("show");
+
+    clearTimeout(showTimer);
+    showTimer = setTimeout(hideToast, 6500);
+
+    current = (current + 1) % samples.length;
+
+    const delay = 45000 + Math.floor(Math.random() * 15000);
+    clearTimeout(nextTimer);
+    nextTimer = setTimeout(showSample, delay);
+  }
+
+  closeButton?.addEventListener("click", () => {
+    hideToast();
+    clearTimeout(showTimer);
+    clearTimeout(nextTimer);
+  });
+
+  nextTimer = setTimeout(showSample, 7000);
+}
+
+/* 10. FOOTER YEAR AND WHATSAPP LINK */
+function setupBusinessDetails() {
+  const year = byId("year");
+  const whatsappLink = byId("whatsapp-link");
+
+  if (year) year.textContent = new Date().getFullYear();
+
+  if (whatsappLink) {
+    whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+  }
+}
+
+/* 11. START THE WEBSITE */
+document.addEventListener("DOMContentLoaded", () => {
+  renderProducts();
+  setupSlideshow();
+  setupMobileMenu();
+  setupOrderForm();
+  setupDemoActivity();
+  setupBusinessDetails();
+});
