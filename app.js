@@ -4,8 +4,8 @@
    ========================================== */
 
 /* BUSINESS SETTINGS */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://zyzowqlvuundcsyfoepu.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_fYkRqyg1eHboT8prN2sfrw_bPF9Q6Y3";
 const WHATSAPP_NUMBER = "2348114298665";
 
 /* ONLY TWO PRODUCTS */
@@ -25,8 +25,8 @@ let supabaseClient = null;
 
 if (
   window.supabase &&
-  SUPABASE_URL !== "YOUR_SUPABASE_PROJECT_URL" &&
-  SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY"
+  SUPABASE_URL !== "https://zyzowqlvuundcsyfoepu.supabase.co" &&
+  SUPABASE_ANON_KEY !== "sb_publishable_fYkRqyg1eHboT8prN2sfrw_bPF9Q6Y3"
 ) {
   supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
