@@ -1,37 +1,216 @@
 
-// =====================================
-// JOLS MEDIX - SUPABASE CONFIGURATION
-// =====================================
+// ==========================================
+// JOLS MEDIX - MAIN JAVASCRIPT
+// ==========================================
 
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
+// 1. SUPABASE CONFIGURATION
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
 const supabaseClient =
   SUPABASE_URL.startsWith("https://") &&
   SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY"
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    ? window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+      )
     : null;
 
 
-// =====================================
-// PRODUCT ORDER BUTTONS
-// =====================================
+// ==========================================
+// 2. PRODUCT CATALOGUE
+// Add more products by adding objects below.
+// ==========================================
 
-document.querySelectorAll(".order-product").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelector("#product-select").value =
-      button.dataset.product;
+const products = [
+  {
+    id: "lungitox",
+    name: "Lungitox (Smokers Pride)",
+    category: "HERBAL TEA",
+    size: "30 Tea Bags",
+    price: 0,
+    image: "images/lungitox.jpg",
+    description: "Add the verified product description here."
+  },
 
-    document.querySelector("#order").scrollIntoView({
-      behavior: "smooth"
+  {
+    id: "eu-tea",
+    name: "EU Tea (Eliminate Ulcer)",
+    category: "HERBAL POWDER",
+    size: "150g",
+    price: 0,
+    image: "images/eu-tea.jpg",
+    description: "Add the verified product description here."
+  },
+
+  {
+    id: "product-three",
+    name: "Product Three",
+    category: "PRODUCT COLLECTION",
+    size: "Enter size",
+    price: 0,
+    image: "images/product-3.jpg",
+    description: "Add your third product information here."
+  },
+
+  {
+    id: "product-four",
+    name: "Product Four",
+    category: "PRODUCT COLLECTION",
+    size: "Enter size",
+    price: 0,
+    image: "images/product-4.jpg",
+    description: "Add your fourth product information here."
+  },
+
+  {
+    id: "product-five",
+    name: "Product Five",
+    category: "PRODUCT COLLECTION",
+    size: "Enter size",
+    price: 0,
+    image: "images/product-5.jpg",
+    description: "Add your fifth product information here."
+  },
+
+  {
+    id: "product-six",
+    name: "Product Six",
+    category: "PRODUCT COLLECTION",
+    size: "Enter size",
+    price: 0,
+    image: "images/product-6.jpg",
+    description: "Add your sixth product information here."
+  }
+];
+
+
+// ==========================================
+// 3. DISPLAY PRODUCTS
+// ==========================================
+
+const productGrid = document.querySelector("#product-grid");
+const productSelect = document.querySelector("#product-select");
+
+function formatPrice(price) {
+  if (!price) return "PRICE TO BE CONFIRMED";
+
+  return new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 0
+  }).format(price);
+}
+
+function displayProducts() {
+  productGrid.innerHTML = "";
+
+  productSelect.innerHTML =
+    '<option value="">Choose a product</option>';
+
+  products.forEach((product, index) => {
+
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const image = document.createElement("div");
+    image.className = "product-image";
+
+    const img = document.createElement("img");
+    img.src = product.image;
+    img.alt = product.name;
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      image.classList.add("image-unavailable");
+      img.style.display = "none";
+      image.dataset.placeholder = product.name;
+    };
+
+    const number = document.createElement("span");
+    number.className = "product-number";
+    number.textContent =
+      `PRODUCT ${String(index + 1).padStart(2, "0")}`;
+
+    image.append(img, number);
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const category = document.createElement("span");
+    category.className = "eyebrow";
+    category.textContent = product.category;
+
+    const title = document.createElement("h3");
+    title.textContent = product.name;
+
+    const size = document.createElement("p");
+    size.textContent = product.size;
+
+    const price = document.createElement("div");
+    price.className = "product-price";
+    price.textContent = formatPrice(product.price);
+
+    const description = document.createElement("p");
+    description.textContent = product.description;
+
+    const button = document.createElement("a");
+    button.className = "product-order";
+    button.href = "#order";
+    button.textContent = "ORDER THIS PRODUCT →";
+
+    button.addEventListener("click", () => {
+      productSelect.value = product.id;
     });
+
+    info.append(
+      category,
+      title,
+      size,
+      price,
+      description,
+      button
+    );
+
+    card.append(image, info);
+    productGrid.appendChild(card);
+
+    const option = document.createElement("option");
+    option.value = product.id;
+    option.textContent = product.name;
+
+    productSelect.appendChild(option);
+  });
+
+  document.querySelector("#product-count").textContent =
+    `${products.length} PRODUCTS`;
+}
+
+displayProducts();
+
+
+// ==========================================
+// 4. MOBILE NAVIGATION
+// ==========================================
+
+const menuToggle = document.querySelector("#menu-toggle");
+const nav = document.querySelector(".header nav");
+
+menuToggle.addEventListener("click", () => {
+  nav.classList.toggle("active");
+});
+
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("active");
   });
 });
 
 
-// =====================================
-// ORDER FORM
-// =====================================
+// ==========================================
+// 5. ORDER SUBMISSION
+// ==========================================
 
 const orderForm = document.querySelector("#order-form");
 const formMessage = document.querySelector("#form-message");
@@ -41,209 +220,301 @@ orderForm.addEventListener("submit", async event => {
 
   if (!supabaseClient) {
     formMessage.textContent =
-      "Please configure Supabase before submitting orders.";
+      "Connect your Supabase credentials before accepting orders.";
     return;
   }
 
-  const formData = new FormData(orderForm);
+  const data = new FormData(orderForm);
 
-  const customer = {
-    customer_name: formData.get("customer_name").trim(),
-    phone: formData.get("phone").trim(),
-    address: formData.get("address").trim(),
-    product_name: formData.get("product"),
-    quantity: Number(formData.get("quantity")),
-    notification_consent:
-      formData.get("notification_consent") === "on",
+  const selectedProduct = products.find(
+    product => product.id === data.get("product")
+  );
+
+  if (!selectedProduct) {
+    formMessage.textContent = "Please select a valid product.";
+    return;
+  }
+
+  const order = {
+    customer_name: String(data.get("customer_name")).trim(),
+    phone: String(data.get("phone")).trim(),
+    address: String(data.get("address")).trim(),
+    city: String(data.get("city")).trim(),
+    product_name: selectedProduct.name,
+    quantity: Number(data.get("quantity")),
+    note: String(data.get("note") || "").trim(),
     payment_method: "cash_on_delivery",
+    notification_consent:
+      data.get("notification_consent") === "on",
     status: "pending"
   };
 
-  if (
-    !customer.customer_name ||
-    !customer.phone ||
-    !customer.address ||
-    !customer.product_name
-  ) {
-    formMessage.textContent = "Please complete all required fields.";
-    return;
-  }
+  const button = orderForm.querySelector(".submit-btn");
 
-  const button = orderForm.querySelector("button[type=submit]");
   button.disabled = true;
-  button.textContent = "SUBMITTING...";
+  button.textContent = "PROCESSING ORDER...";
 
   const { error } = await supabaseClient
     .from("orders")
-    .insert(customer);
+    .insert(order);
 
   button.disabled = false;
-  button.textContent = "SUBMIT ORDER";
+  button.textContent = "SUBMIT MY ORDER →";
 
   if (error) {
     console.error(error);
     formMessage.textContent =
-      "Unable to submit order. Please try again.";
+      "Order submission failed. Please try again.";
     return;
   }
 
   orderForm.reset();
 
   formMessage.textContent =
-    "Your order request has been received. Our team will contact you.";
-
+    "Thank you! Your order request has been received. We will contact you for confirmation.";
 });
 
 
-// =====================================
-// FLOATING NOTIFICATION SYSTEM
-// =====================================
+// ==========================================
+// 6. NOTIFICATION SYSTEM
+// ==========================================
 
-const notification =
-  document.querySelector("#notification");
+const toast = document.querySelector("#order-toast");
 
-const notificationTitle =
-  document.querySelector("#notification-title");
+const toastHeading =
+  document.querySelector("#toast-heading");
 
-const notificationMessage =
-  document.querySelector("#notification-message");
+const toastMessage =
+  document.querySelector("#toast-message");
 
-const notificationTime =
-  document.querySelector("#notification-time");
+const toastTime =
+  document.querySelector("#toast-time");
 
-const closeNotification =
-  document.querySelector("#close-notification");
+let toastTimeout;
 
-let notificationTimer;
+function showToast(title, message, time) {
 
-const promotionalNotifications = [
+  toastHeading.textContent = title;
+  toastMessage.textContent = message;
+  toastTime.textContent = time;
+
+  toast.hidden = false;
+
+  clearTimeout(toastTimeout);
+
+  toastTimeout = setTimeout(() => {
+    toast.hidden = true;
+  }, 6500);
+}
+
+document.querySelector("#toast-close")
+  .addEventListener("click", () => {
+    toast.hidden = true;
+    clearTimeout(toastTimeout);
+  });
+
+
+// ==========================================
+// 7. AUTOMATED PROMOTIONAL NOTIFICATIONS
+// These are NOT fake purchase notifications.
+// ==========================================
+
+const promotionalMessages = [
   {
     title: "Welcome to JOLS MEDIX",
-    message: "Explore our herbal product collection.",
-    time: "Discover our products"
+    message: "Discover our growing herbal product collection.",
+    time: "Explore our collection"
   },
   {
     title: "Free Delivery",
-    message: "Enjoy free delivery in eligible locations.",
+    message: "Free delivery is available in eligible locations.",
     time: "JOLS MEDIX"
   },
   {
     title: "Payment on Delivery",
     message: "Place your order and pay when it arrives.",
-    time: "Convenient ordering"
+    time: "Convenient shopping"
   },
   {
-    title: "Featured Product",
-    message: "Discover Lungitox from JOLS MEDIX.",
-    time: "Explore the collection"
+    title: "Explore Lungitox",
+    message: "Discover our Lungitox product presentation.",
+    time: "Featured collection"
   },
   {
-    title: "Explore Our Collection",
-    message: "EU Tea is featured in our product range.",
+    title: "Discover EU Tea",
+    message: "Explore the EU Tea product information.",
     time: "View product details"
   }
 ];
 
-function showNotification(title, message, time) {
-  notificationTitle.textContent = title;
-  notificationMessage.textContent = message;
-  notificationTime.textContent = time;
-
-  notification.hidden = false;
-
-  clearTimeout(notificationTimer);
-
-  notificationTimer = setTimeout(() => {
-    notification.hidden = true;
-  }, 6000);
-}
-
-closeNotification.addEventListener("click", () => {
-  notification.hidden = true;
-  clearTimeout(notificationTimer);
-});
-
-
-// =====================================
-// AUTOMATED PROMOTIONAL POPUPS
-// =====================================
-
 let promoIndex = 0;
 
-function showPromotionalNotification() {
-  const item = promotionalNotifications[promoIndex];
+function showPromo() {
+  const message = promotionalMessages[promoIndex];
 
-  showNotification(
-    item.title,
-    item.message,
-    item.time
+  showToast(
+    message.title,
+    message.message,
+    message.time
   );
 
   promoIndex =
-    (promoIndex + 1) % promotionalNotifications.length;
+    (promoIndex + 1) % promotionalMessages.length;
 }
 
-// First popup after 8 seconds.
-setTimeout(showPromotionalNotification, 8000);
-
-// Rotate promotional popups at random intervals.
-function schedulePromotionalPopup() {
-  const delay = 18000 + Math.random() * 18000;
+function schedulePromo() {
+  const delay = 22000 + Math.random() * 18000;
 
   setTimeout(() => {
-    if (notification.hidden) {
-      showPromotionalNotification();
+    if (toast.hidden) {
+      showPromo();
     }
 
-    schedulePromotionalPopup();
+    schedulePromo();
   }, delay);
 }
 
-schedulePromotionalPopup();
+setTimeout(showPromo, 9000);
+schedulePromo();
 
 
-// =====================================
-// REAL OPTED-IN ORDER NOTIFICATIONS
-// =====================================
+// ==========================================
+// 8. REAL RECENT-ORDER NOTIFICATIONS
+// Only customers who opted in are displayed.
+// ==========================================
 
-// This view is populated by the Supabase SQL below.
-// Only customers who consented appear here.
+let displayedOrders = new Set();
+let realOrders = [];
+let orderCursor = 0;
 
-async function showRecentRealOrder() {
-  if (!supabaseClient || !notification.hidden) return;
+function timeAgo(date) {
+  const minutes = Math.max(
+    1,
+    Math.floor((Date.now() - new Date(date).getTime()) / 60000)
+  );
+
+  if (minutes < 60) {
+    return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+
+  if (hours < 24) {
+    return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+  }
+
+  return `${Math.floor(hours / 24)} days ago`;
+}
+
+async function fetchRealOrders() {
+  if (!supabaseClient) return;
 
   const { data, error } = await supabaseClient
     .from("public_order_notifications")
-    .select("*")
+    .select("id, first_name, city, product_name, quantity, created_at")
     .order("created_at", { ascending: false })
-    .limit(10);
+    .limit(20);
 
-  if (error || !data || data.length === 0) return;
+  if (error) {
+    console.error("Notification loading failed:", error);
+    return;
+  }
 
-  const order = data.find(
-    item => !sessionStorage.getItem("shown_" + item.id)
+  realOrders = (data || []).filter(
+    order => !displayedOrders.has(order.id)
   );
 
-  if (!order) return;
+  orderCursor = 0;
+}
 
-  sessionStorage.setItem("shown_" + order.id, "yes");
+function showRealOrder() {
+  if (toast.hidden === false) return;
 
-  const minutes = Math.max(
-    1,
-    Math.floor(
-      (Date.now() - new Date(order.created_at).getTime()) / 60000
-    )
-  );
+  if (!realOrders.length || orderCursor >= realOrders.length) {
+    fetchRealOrders();
+    return;
+  }
 
-  showNotification(
+  const order = realOrders[orderCursor++];
+
+  displayedOrders.add(order.id);
+
+  const name = order.first_name || "A customer";
+  const city = order.city || "Nigeria";
+
+  showToast(
     "Recent Order Submitted",
-    `${order.first_name} from ${order.city || "Nigeria"} submitted an order for ${order.quantity} × ${order.product_name}.`,
-    `${minutes} minutes ago`
+    `${name} from ${city} submitted an order for ${order.quantity} × ${order.product_name}.`,
+    timeAgo(order.created_at)
   );
 }
 
-// Check for recent genuine orders periodically.
-setInterval(showRecentRealOrder, 45000);
+if (supabaseClient) {
+  fetchRealOrders();
 
-// First real-order check after 12 seconds.
-setTimeout(showRecentRealOrder, 12000);
+  setTimeout(showRealOrder, 14000);
+
+  setInterval(showRealOrder, 42000);
+
+  setInterval(fetchRealOrders, 90000);
+}
+
+
+// ==========================================
+// 9. LOAD CUSTOMER REVIEWS
+// ==========================================
+
+async function loadReviews() {
+  if (!supabaseClient) return;
+
+  const { data, error } = await supabaseClient
+    .from("reviews")
+    .select("customer_name, rating, review_text")
+    .eq("approved", true)
+    .order("created_at", { ascending: false })
+    .limit(6);
+
+  if (error) {
+    console.warn("Reviews unavailable:", error.message);
+    return;
+  }
+
+  const reviewGrid = document.querySelector("#review-grid");
+  reviewGrid.replaceChildren();
+
+  if (!data.length) {
+    reviewGrid.textContent =
+      "Approved customer reviews will appear here.";
+    return;
+  }
+
+  data.forEach(review => {
+    const card = document.createElement("article");
+    card.className = "review-card";
+
+    const stars = document.createElement("div");
+    stars.className = "stars";
+    stars.textContent = "★".repeat(
+      Math.max(0, Math.min(5, review.rating))
+    );
+
+    const text = document.createElement("p");
+    text.textContent = review.review_text;
+
+    const name = document.createElement("strong");
+    name.textContent = review.customer_name;
+
+    card.append(stars, text, name);
+    reviewGrid.appendChild(card);
+  });
+}
+
+loadReviews();
+
+
+// ==========================================
+// 10. FOOTER YEAR
+// ==========================================
+
+document.querySelector("#year").textContent =
+  new Date().getFullYear();
