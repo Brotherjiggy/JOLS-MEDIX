@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOLS MEDIX | Herbal Wellness</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="top-bar">
+  FREE DELIVERY • PAYMENT ON DELIVERY
+</div>
+
+<header>
+  <a href="#" class="logo">
+    <span class="logo-icon">JM</span>
+    <span>JOLS MEDIX<small>HERBAL WELLNESS</small></span>
+  </a>
+  <a href="#order" class="header-btn">ORDER NOW</a>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">WELCOME TO JOLS MEDIX</span>
+    <h1>Discover a Better Approach to <em>Everyday Wellness.</em></h1>
+    <p>Explore our herbal product collection and find detailed product information, pricing and ordering options.</p>
+    <a href="#products" class="main-btn">EXPLORE PRODUCTS →</a>
+    <div class="trust">
+      <span>✓ Free Delivery</span>
+      <span>✓ Pay on Delivery</span>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <div class="hero-circle">JOLS<br>MEDIX</div>
+    <span>HERBAL PRODUCT COLLECTION</span>
+  </div>
+</section>
+
+<section class="intro">
+  <span class="eyebrow">OUR COLLECTION</span>
+  <h2>Explore Our Products</h2>
+  <p>Discover our available herbal products and their packaging information.</p>
+</section>
+
+<section class="products" id="products">
+
+  <article class="product">
+    <div class="product-photo">
+      <img src="images/lungitox.jpg" alt="Lungitox product">
+    </div>
+    <div class="product-info">
+      <span class="eyebrow">JOLS MEDIX</span>
+      <h3>Lungitox (Smokers Pride)</h3>
+      <p>Lungs Detox Tea · 30 Tea Bags</p>
+      <h4 class="price">₦ PRICE HERE</h4>
+      <p class="description">
+        Add the verified product description, ingredients and approved usage information here.
+      </p>
+      <button class="order-product" data-product="Lungitox (Smokers Pride)">
+        ORDER PRODUCT
+      </button>
+    </div>
+  </article>
+
+  <article class="product">
+    <div class="product-photo dark">
+      <img src="images/eu-tea.jpg" alt="EU Tea product">
+    </div>
+    <div class="product-info">
+      <span class="eyebrow">JOLS MEDIX</span>
+      <h3>EU Tea (Eliminate Ulcer)</h3>
+      <p>Herbal Powder · 150g</p>
+      <h4 class="price">₦ PRICE HERE</h4>
+      <p class="description">
+        Add the verified product description, ingredients and approved usage information here.
+      </p>
+      <button class="order-product" data-product="EU Tea (Eliminate Ulcer)">
+        ORDER PRODUCT
+      </button>
+    </div>
+  </article>
+
+</section>
+
+<section class="advert-section">
+  <span class="eyebrow">JOLS MEDIX EXPERIENCE</span>
+  <h2>Discover More</h2>
+  <p>Watch our product information and promotional videos.</p>
+
+  <div class="video-container">
+    <!-- Replace with your actual promotional video -->
+    <video controls playsinline poster="images/video-cover.jpg">
+      <source src="videos/product-ad.mp4" type="video/mp4">
+      Your browser does not support video.
+    </video>
+  </div>
+</section>
+
+<section class="reviews">
+  <span class="eyebrow">CUSTOMER FEEDBACK</span>
+  <h2>Customer Reviews</h2>
+  <div id="reviews-container">
+    <p>Verified customer reviews will appear here.</p>
+  </div>
+</section>
+
+<section class="delivery">
+  <div>
+    <span>✦</span>
+    <h2>Free Delivery</h2>
+    <p>Enjoy free delivery in eligible locations.</p>
+  </div>
+  <div>
+    <span>₦</span>
+    <h2>Pay on Delivery</h2>
+    <p>Pay when your order arrives.</p>
+  </div>
+</section>
+
+<section class="order-section" id="order">
+  <div class="order-heading">
+    <span class="eyebrow">PLACE YOUR ORDER</span>
+    <h2>Order Your Product</h2>
+    <p>Complete the form below and our team will contact you to confirm your order.</p>
+  </div>
+
+  <form id="order-form">
+    <label>Full Name</label>
+    <input type="text" name="customer_name" required placeholder="Your full name">
+
+    <label>Phone Number</label>
+    <input type="tel" name="phone" required placeholder="Your phone number">
+
+    <label>Delivery Address</label>
+    <textarea name="address" required placeholder="Full delivery address"></textarea>
+
+    <label>Select Product</label>
+    <select name="product" id="product-select" required>
+      <option value="">Choose product</option>
+      <option value="Lungitox (Smokers Pride)">Lungitox</option>
+      <option value="EU Tea (Eliminate Ulcer)">EU Tea</option>
+    </select>
+
+    <label>Quantity</label>
+    <input type="number" name="quantity" min="1" max="50" value="1" required>
+
+    <label class="consent">
+      <input type="checkbox" name="notification_consent">
+      I consent to my first name, city and order details being displayed in recent-order notifications.
+    </label>
+
+    <button type="submit" class="main-btn">SUBMIT ORDER</button>
+    <p id="form-message"></p>
+  </form>
+</section>
+
+<footer>
+  <div class="logo">
+    <span class="logo-icon">JM</span>
+    <span>JOLS MEDIX</span>
+  </div>
+  <p>© 2026 JOLS MEDIX. All rights reserved.</p>
+</footer>
+
+<!-- AUTOMATED NOTIFICATION -->
+<div class="notification" id="notification" hidden>
+  <div class="notification-icon">✓</div>
+  <div class="notification-content">
+    <strong id="notification-title"></strong>
+    <p id="notification-message"></p>
+    <small id="notification-time"></small>
+  </div>
+  <button id="close-notification" aria-label="Close">×</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
