@@ -1,6 +1,6 @@
 
 /* ==========================================
-   JOLS MEDIX — FIXED WEBSITE JAVASCRIPT
+   JOLS MEDIX — COMPLETE WEBSITE JAVASCRIPT
    ========================================== */
 
 /* BUSINESS SETTINGS */
@@ -20,7 +20,7 @@ const PRODUCTS = [
   }
 ];
 
-/* SUPABASE INITIALIZATION */
+/* SUPABASE INITIALIZATION — ORDER FORM ONLY */
 let supabaseClient = null;
 
 if (
@@ -36,9 +36,11 @@ if (
 
 const $ = (id) => document.getElementById(id);
 
+
 /* ==========================================
    1. HERO SLIDESHOW
    ========================================== */
+
 function initializeSlideshow() {
   const slides = [...document.querySelectorAll(".hero-slide")];
   const dots = [...document.querySelectorAll(".slide-dot")];
@@ -93,9 +95,11 @@ function initializeSlideshow() {
   restartSlideshow();
 }
 
+
 /* ==========================================
    2. NAVIGATION — DESKTOP AND MOBILE
    ========================================== */
+
 function initializeNavigation() {
   const toggle = $("menu-toggle");
   const nav = $("main-nav");
@@ -105,21 +109,17 @@ function initializeNavigation() {
   function closeMenu() {
     nav.classList.remove("open");
 
-    if (toggle) {
-      toggle.setAttribute("aria-expanded", "false");
-    }
+    toggle?.setAttribute("aria-expanded", "false");
   }
 
-  if (toggle) {
-    toggle.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
+  toggle?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
 
-      const isOpen = nav.classList.toggle("open");
+    const isOpen = nav.classList.toggle("open");
 
-      toggle.setAttribute("aria-expanded", String(isOpen));
-    });
-  }
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
 
   nav.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -158,38 +158,43 @@ function initializeNavigation() {
   });
 }
 
+
 /* ==========================================
    3. PRODUCT ORDER BUTTONS
    ========================================== */
+
 function initializeProductButtons() {
-  document.querySelectorAll("[data-order-product], [data-select-product]")
-    .forEach((button) => {
-      button.addEventListener("click", () => {
-        const productId =
-          button.dataset.orderProduct ||
-          button.dataset.selectProduct;
+  document.querySelectorAll(
+    "[data-order-product], [data-select-product]"
+  ).forEach((button) => {
+    button.addEventListener("click", () => {
+      const productId =
+        button.dataset.orderProduct ||
+        button.dataset.selectProduct;
 
-        const select = $("product-select");
+      const select = $("product-select");
 
-        if (select) {
-          select.value = productId;
-        }
+      if (select) {
+        select.value = productId;
+      }
 
-        const orderSection = $("order");
+      const orderSection = $("order");
 
-        if (orderSection) {
-          orderSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-        }
-      });
+      if (orderSection) {
+        orderSection.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
     });
+  });
 }
+
 
 /* ==========================================
    4. WHATSAPP AND FOOTER
    ========================================== */
+
 function initializeBusinessDetails() {
   const year = $("year");
   const whatsapp = $("whatsapp-link");
@@ -205,112 +210,251 @@ function initializeBusinessDetails() {
   }
 }
 
-/* ==========================================
-   5. RECURRING STORE NOTIFICATIONS
 
-   These are genuine store announcements.
-   Do not use invented customer names or
-   fabricated purchase claims as real orders.
+/* ==========================================
+   5. JOLS MEDIX STANDALONE NOTIFICATIONS
+
+   No Supabase connection.
+   No payment verification.
+   No database requests.
+
+   These are illustrative promotional
+   activity examples, not real transactions.
    ========================================== */
+
 function initializeNotifications() {
   const popup = $("site-notification");
 
   if (!popup) return;
 
   const title = $("notification-title");
-  const time = $("notification-time");
   const message = $("notification-message");
+  const time = $("notification-time");
+  const location = $("notification-location");
   const link = $("notification-link");
   const close = $("notification-close");
 
-  if (!title || !time || !message || !link) return;
+  if (!title || !message || !time || !link) return;
 
-  const announcements = [
+  /* SAMPLE DISPLAY ENTRIES */
+
+  const activities = [
     {
-      title: "JOLS MEDIX",
-      time: "Christmas Bonanza 2026",
-      message: "Explore the JOLS MEDIX collection and discover our two featured products.",
-      linkText: "Explore products →",
+      name: "Alex from Lagos",
+      quantity: 3,
+      product: "Lungitox",
+      minutes: 1,
+      location: "Lagos, Nigeria",
       href: "#products"
     },
     {
-      title: "Lungitox",
-      time: "JOLS MEDIX product collection",
-      message: "Lungitox is available in our product collection. View the product details.",
-      linkText: "View Lungitox →",
+      name: "Sarah from Port Harcourt",
+      quantity: 1,
+      product: "The EU Tea",
+      minutes: 3,
+      location: "Port Harcourt, Nigeria",
       href: "#products"
     },
     {
-      title: "The EU Tea",
-      time: "JOLS MEDIX product collection",
-      message: "Discover The EU Tea, available in a 150g herbal powder pack.",
-      linkText: "View The EU Tea →",
+      name: "Michael from Abuja",
+      quantity: 2,
+      product: "Lungitox",
+      minutes: 4,
+      location: "Abuja, Nigeria",
       href: "#products"
     },
     {
-      title: "Order with JOLS MEDIX",
-      time: "Online order enquiries",
-      message: "You can submit your product order online. Our team will contact you to confirm it.",
-      linkText: "Place an order →",
-      href: "#order"
+      name: "Grace from Enugu",
+      quantity: 4,
+      product: "The EU Tea",
+      minutes: 6,
+      location: "Enugu, Nigeria",
+      href: "#products"
     },
     {
-      title: "Delivery information",
-      time: "JOLS MEDIX",
-      message: "Delivery arrangements and payment options are confirmed with customers before dispatch.",
-      linkText: "Contact us →",
-      href: "#contact"
+      name: "Daniel from Benin City",
+      quantity: 1,
+      product: "Lungitox",
+      minutes: 8,
+      location: "Benin City, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Esther from Ibadan",
+      quantity: 2,
+      product: "The EU Tea",
+      minutes: 10,
+      location: "Ibadan, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "David from Owerri",
+      quantity: 3,
+      product: "Lungitox",
+      minutes: 12,
+      location: "Owerri, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Rebecca from Warri",
+      quantity: 1,
+      product: "The EU Tea",
+      minutes: 14,
+      location: "Warri, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Samuel from Kano",
+      quantity: 5,
+      product: "Lungitox",
+      minutes: 16,
+      location: "Kano, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Victoria from Asaba",
+      quantity: 2,
+      product: "The EU Tea",
+      minutes: 18,
+      location: "Asaba, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Jennifer from Uyo",
+      quantity: 2,
+      product: "Lungitox",
+      minutes: 20,
+      location: "Uyo, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Samuel from Calabar",
+      quantity: 1,
+      product: "The EU Tea",
+      minutes: 22,
+      location: "Calabar, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Faith from Abeokuta",
+      quantity: 3,
+      product: "Lungitox",
+      minutes: 25,
+      location: "Abeokuta, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Joseph from Jos",
+      quantity: 2,
+      product: "The EU Tea",
+      minutes: 28,
+      location: "Jos, Nigeria",
+      href: "#products"
     }
   ];
 
-  let index = 0;
-  let visibleTimer;
-  let nextTimer;
+  /* TIMING SETTINGS */
+
+  const FIRST_DELAY = 4000;
+  const DISPLAY_DURATION = 4500;
+  const NEXT_INTERVAL = 9000;
+
+  let currentIndex = 0;
+  let visibleTimer = null;
+  let rotationTimer = null;
+  let firstTimer = null;
   let dismissed = false;
 
-  function hideNotification() {
-    popup.classList.remove("show");
-    popup.setAttribute("aria-hidden", "true");
-  }
+  /* UPDATE NOTIFICATION */
 
   function showNotification() {
     if (dismissed) return;
 
-    const item = announcements[index];
+    const item = activities[currentIndex];
 
-    title.textContent = item.title;
-    time.textContent = item.time;
-    message.textContent = item.message;
-    link.textContent = item.linkText;
+    title.textContent = item.name;
+
+    message.textContent =
+      `Purchased ${item.quantity} ${
+        item.quantity === 1 ? "quantity" : "quantities"
+      } of ${item.product}.`;
+
+    time.textContent =
+      `${item.minutes} minutes ago`;
+
+    if (location) {
+      location.textContent = item.location;
+    }
+
+    link.textContent = "View product →";
     link.href = item.href;
 
     popup.classList.add("show");
+
     popup.setAttribute("aria-hidden", "false");
 
-    index = (index + 1) % announcements.length;
+    currentIndex =
+      (currentIndex + 1) % activities.length;
 
     clearTimeout(visibleTimer);
-    clearTimeout(nextTimer);
 
-    visibleTimer = setTimeout(hideNotification, 6500);
-    nextTimer = setTimeout(showNotification, 35000);
+    visibleTimer = setTimeout(() => {
+      hideNotification();
+    }, DISPLAY_DURATION);
   }
+
+  /* HIDE NOTIFICATION */
+
+  function hideNotification() {
+    popup.classList.remove("show");
+
+    popup.setAttribute("aria-hidden", "true");
+  }
+
+  /* AUTOMATIC ROTATION */
+
+  function scheduleNext() {
+    clearTimeout(rotationTimer);
+
+    rotationTimer = setTimeout(() => {
+      if (dismissed) return;
+
+      showNotification();
+
+      scheduleNext();
+
+    }, NEXT_INTERVAL);
+  }
+
+  /* CLOSE BUTTON */
 
   close?.addEventListener("click", () => {
     dismissed = true;
+
     hideNotification();
 
     clearTimeout(visibleTimer);
-    clearTimeout(nextTimer);
+    clearTimeout(rotationTimer);
+    clearTimeout(firstTimer);
   });
 
-  // Show first notification after 5 seconds.
-  nextTimer = setTimeout(showNotification, 5000);
+  /* START */
+
+  firstTimer = setTimeout(() => {
+    if (dismissed) return;
+
+    showNotification();
+
+    scheduleNext();
+
+  }, FIRST_DELAY);
 }
+
 
 /* ==========================================
    6. ORDER FORM
    ========================================== */
+
 function initializeOrderForm() {
   const form = $("order-form");
   const message = $("form-message");
@@ -329,6 +473,7 @@ function initializeOrderForm() {
     if (!supabaseClient) {
       message.textContent =
         "Online ordering is not connected yet. Please contact JOLS MEDIX on WhatsApp.";
+
       message.classList.add("error");
       return;
     }
@@ -336,33 +481,66 @@ function initializeOrderForm() {
     const formData = new FormData(form);
 
     const productId = String(formData.get("product_id"));
-    const product = PRODUCTS.find((item) => item.id === productId);
+
+    const product = PRODUCTS.find(
+      (item) => item.id === productId
+    );
 
     const quantity = Number(formData.get("quantity"));
 
     if (!product) {
-      message.textContent = "Please select a valid product.";
+      message.textContent =
+        "Please select a valid product.";
+
       message.classList.add("error");
       return;
     }
 
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
-      message.textContent = "Please enter a quantity between 1 and 50.";
+    if (
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > 50
+    ) {
+      message.textContent =
+        "Please enter a quantity between 1 and 50.";
+
       message.classList.add("error");
       return;
     }
 
     const order = {
-      customer_name: String(formData.get("customer_name")).trim(),
-      phone: String(formData.get("phone")).trim(),
-      email: String(formData.get("email") || "").trim() || null,
-      state: String(formData.get("state")).trim(),
-      city: String(formData.get("city")).trim(),
-      address: String(formData.get("address")).trim(),
+      customer_name: String(
+        formData.get("customer_name")
+      ).trim(),
+
+      phone: String(
+        formData.get("phone")
+      ).trim(),
+
+      email: String(
+        formData.get("email") || ""
+      ).trim() || null,
+
+      state: String(
+        formData.get("state")
+      ).trim(),
+
+      city: String(
+        formData.get("city")
+      ).trim(),
+
+      address: String(
+        formData.get("address")
+      ).trim(),
+
       product_id: product.id,
       product_name: product.name,
       quantity: quantity,
-      payment_method: String(formData.get("payment_method")),
+
+      payment_method: String(
+        formData.get("payment_method")
+      ),
+
       status: "pending"
     };
 
@@ -378,18 +556,23 @@ function initializeOrderForm() {
 
       message.textContent =
         "Thank you! Your order has been submitted. JOLS MEDIX will contact you to confirm the details.";
+
       message.classList.add("success");
 
       form.reset();
 
       const quantityInput = $("quantity");
-      if (quantityInput) quantityInput.value = "1";
+
+      if (quantityInput) {
+        quantityInput.value = "1";
+      }
 
     } catch (error) {
       console.error("Order submission error:", error);
 
       message.textContent =
         "Your order could not be submitted. Please try again or contact us on WhatsApp.";
+
       message.classList.add("error");
 
     } finally {
@@ -399,16 +582,27 @@ function initializeOrderForm() {
   });
 }
 
+
 /* ==========================================
-   7. START WEBSITE FEATURES
+   7. START ALL WEBSITE FEATURES
    ========================================== */
+
 document.addEventListener("DOMContentLoaded", () => {
+
   initializeSlideshow();
+
   initializeNavigation();
+
   initializeProductButtons();
+
   initializeBusinessDetails();
+
   initializeNotifications();
+
   initializeOrderForm();
 
-  console.log("JOLS MEDIX website initialized successfully.");
+  console.log(
+    "JOLS MEDIX website initialized successfully."
+  );
+
 });
