@@ -4,179 +4,332 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JOLS MEDIX | Herbal Wellness</title>
+  <meta name="theme-color" content="#123b2b">
+  <meta name="description" content="Discover the JOLS MEDIX herbal product collection. Free delivery and payment on delivery in eligible locations.">
+  <title>JOLS MEDIX | Discover Our Collection</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
 </head>
+
 <body>
 
-<div class="top-bar">
-  FREE DELIVERY • PAYMENT ON DELIVERY
+<div class="announcement">
+  ✦ FREE DELIVERY &nbsp; | &nbsp; PAYMENT ON DELIVERY &nbsp; | &nbsp; JOLS MEDIX
 </div>
 
-<header>
-  <a href="#" class="logo">
-    <span class="logo-icon">JM</span>
+<header class="header">
+  <a href="#home" class="brand">
+    <span class="brand-logo">JM</span>
     <span>JOLS MEDIX<small>HERBAL WELLNESS</small></span>
   </a>
-  <a href="#order" class="header-btn">ORDER NOW</a>
+
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#videos">Videos</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#order" class="nav-order">Order Now ↗</a>
+  </nav>
+
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
 </header>
 
-<section class="hero">
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
   <div class="hero-content">
     <span class="eyebrow">WELCOME TO JOLS MEDIX</span>
-    <h1>Discover a Better Approach to <em>Everyday Wellness.</em></h1>
-    <p>Explore our herbal product collection and find detailed product information, pricing and ordering options.</p>
-    <a href="#products" class="main-btn">EXPLORE PRODUCTS →</a>
-    <div class="trust">
-      <span>✓ Free Delivery</span>
-      <span>✓ Pay on Delivery</span>
+    <h1>Discover our world of <em>herbal wellness.</em></h1>
+    <p>
+      Explore our product collection, discover product information
+      and place your order conveniently from anywhere.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#products" class="primary-btn">EXPLORE COLLECTION ↗</a>
+      <a href="#videos" class="secondary-btn">WATCH OUR VIDEOS ▶</a>
     </div>
+
+    <div class="hero-benefits">
+      <span>✓ Free delivery*</span>
+      <span>✓ Pay on delivery</span>
+      <span>✓ Easy ordering</span>
+    </div>
+    <small>*Free delivery subject to eligible locations and conditions.</small>
   </div>
 
-  <div class="hero-image">
-    <div class="hero-circle">JOLS<br>MEDIX</div>
-    <span>HERBAL PRODUCT COLLECTION</span>
+  <div class="hero-visual">
+    <div class="hero-ring"></div>
+    <div class="hero-emblem">
+      <span>JM</span>
+      <small>JOLS MEDIX</small>
+    </div>
+    <div class="floating-label label-one">HERBAL COLLECTION</div>
+    <div class="floating-label label-two">DISCOVER MORE ✦</div>
   </div>
 </section>
 
-<section class="intro">
-  <span class="eyebrow">OUR COLLECTION</span>
-  <h2>Explore Our Products</h2>
-  <p>Discover our available herbal products and their packaging information.</p>
+
+<!-- INTRODUCTION -->
+
+<section class="intro-section">
+  <span class="eyebrow">THE JOLS MEDIX COLLECTION</span>
+  <h2>Products worth <em>discovering.</em></h2>
+  <p>
+    Explore our featured products and find the information
+    you need before placing an order.
+  </p>
 </section>
 
-<section class="products" id="products">
 
-  <article class="product">
-    <div class="product-photo">
-      <img src="images/lungitox.jpg" alt="Lungitox product">
-    </div>
-    <div class="product-info">
-      <span class="eyebrow">JOLS MEDIX</span>
-      <h3>Lungitox (Smokers Pride)</h3>
-      <p>Lungs Detox Tea · 30 Tea Bags</p>
-      <h4 class="price">₦ PRICE HERE</h4>
-      <p class="description">
-        Add the verified product description, ingredients and approved usage information here.
-      </p>
-      <button class="order-product" data-product="Lungitox (Smokers Pride)">
-        ORDER PRODUCT
-      </button>
-    </div>
-  </article>
+<!-- PRODUCT CATALOGUE -->
 
-  <article class="product">
-    <div class="product-photo dark">
-      <img src="images/eu-tea.jpg" alt="EU Tea product">
+<section class="products-section section" id="products">
+
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">SHOP OUR COLLECTION</span>
+      <h2>Explore our products</h2>
     </div>
-    <div class="product-info">
-      <span class="eyebrow">JOLS MEDIX</span>
-      <h3>EU Tea (Eliminate Ulcer)</h3>
-      <p>Herbal Powder · 150g</p>
-      <h4 class="price">₦ PRICE HERE</h4>
-      <p class="description">
-        Add the verified product description, ingredients and approved usage information here.
-      </p>
-      <button class="order-product" data-product="EU Tea (Eliminate Ulcer)">
-        ORDER PRODUCT
-      </button>
-    </div>
-  </article>
+    <span class="product-count" id="product-count">OUR COLLECTION</span>
+  </div>
+
+  <div class="product-grid" id="product-grid">
+
+    <!-- Products are generated from app.js -->
+
+  </div>
 
 </section>
 
-<section class="advert-section">
-  <span class="eyebrow">JOLS MEDIX EXPERIENCE</span>
-  <h2>Discover More</h2>
-  <p>Watch our product information and promotional videos.</p>
 
-  <div class="video-container">
-    <!-- Replace with your actual promotional video -->
-    <video controls playsinline poster="images/video-cover.jpg">
-      <source src="videos/product-ad.mp4" type="video/mp4">
-      Your browser does not support video.
+<!-- PROMOTIONAL VIDEO ONE -->
+
+<section class="video-section" id="videos">
+  <div class="video-heading">
+    <span class="eyebrow">JOLS MEDIX PRESENTS</span>
+    <h2>Discover the story behind <em>our products.</em></h2>
+    <p>Explore our product introduction and promotional presentation.</p>
+  </div>
+
+  <div class="video-card">
+    <video controls playsinline preload="metadata"
+      poster="images/ad-cover-1.jpg">
+      <source src="videos/jols-ad-1.mp4" type="video/mp4">
+      Your browser does not support this video.
     </video>
+    <div class="video-caption">
+      <span>01 / BRAND PRESENTATION</span>
+      <h3>Welcome to JOLS MEDIX</h3>
+    </div>
   </div>
 </section>
 
-<section class="reviews">
-  <span class="eyebrow">CUSTOMER FEEDBACK</span>
-  <h2>Customer Reviews</h2>
-  <div id="reviews-container">
-    <p>Verified customer reviews will appear here.</p>
+
+<!-- PROMOTIONAL VIDEO TWO -->
+
+<section class="video-section video-section-two">
+  <div class="video-card">
+    <video controls playsinline preload="metadata"
+      poster="images/ad-cover-2.jpg">
+      <source src="videos/jols-ad-2.mp4" type="video/mp4">
+      Your browser does not support this video.
+    </video>
+    <div class="video-caption">
+      <span>02 / PRODUCT SHOWCASE</span>
+      <h3>Explore our featured collection</h3>
+    </div>
+  </div>
+
+  <div class="video-heading">
+    <span class="eyebrow">WATCH & DISCOVER</span>
+    <h2>More to see.<br><em>More to explore.</em></h2>
+    <p>Watch our product advertisements and demonstrations.</p>
+    <a href="#products" class="primary-btn">EXPLORE PRODUCTS ↗</a>
   </div>
 </section>
 
-<section class="delivery">
-  <div>
-    <span>✦</span>
-    <h2>Free Delivery</h2>
-    <p>Enjoy free delivery in eligible locations.</p>
-  </div>
-  <div>
-    <span>₦</span>
-    <h2>Pay on Delivery</h2>
-    <p>Pay when your order arrives.</p>
+
+<!-- PRODUCT FEATURES -->
+
+<section class="features-section section">
+  <span class="eyebrow">THE JOLS MEDIX EXPERIENCE</span>
+  <h2>Shopping made <em>simple.</em></h2>
+
+  <div class="features-grid">
+    <div class="feature">
+      <span>01</span>
+      <h3>Explore</h3>
+      <p>Discover products and their descriptions.</p>
+    </div>
+
+    <div class="feature">
+      <span>02</span>
+      <h3>Select</h3>
+      <p>Choose your preferred product and quantity.</p>
+    </div>
+
+    <div class="feature">
+      <span>03</span>
+      <h3>Order</h3>
+      <p>Submit your details for order confirmation.</p>
+    </div>
+
+    <div class="feature">
+      <span>04</span>
+      <h3>Receive</h3>
+      <p>Receive your confirmed order and pay on delivery.</p>
+    </div>
   </div>
 </section>
 
-<section class="order-section" id="order">
-  <div class="order-heading">
-    <span class="eyebrow">PLACE YOUR ORDER</span>
-    <h2>Order Your Product</h2>
-    <p>Complete the form below and our team will contact you to confirm your order.</p>
+
+<!-- REVIEWS -->
+
+<section class="reviews-section section" id="reviews">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">CUSTOMER EXPERIENCES</span>
+      <h2>What customers say</h2>
+    </div>
+    <span class="review-rating">VERIFIED REVIEWS</span>
+  </div>
+
+  <div class="review-grid" id="review-grid">
+    <p>Approved customer reviews will appear here.</p>
+  </div>
+</section>
+
+
+<!-- DELIVERY BANNER -->
+
+<section class="delivery-section">
+  <div class="delivery-item">
+    <span class="delivery-symbol">✦</span>
+    <div>
+      <h3>Free Delivery</h3>
+      <p>Free delivery in eligible locations.</p>
+    </div>
+  </div>
+
+  <div class="delivery-item">
+    <span class="delivery-symbol">₦</span>
+    <div>
+      <h3>Payment on Delivery</h3>
+      <p>Pay when your order arrives.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ORDER FORM -->
+
+<section class="order-section section" id="order">
+
+  <div class="order-intro">
+    <span class="eyebrow">YOUR ORDER STARTS HERE</span>
+    <h2>Let's get your order <em>started.</em></h2>
+    <p>
+      Select your product, enter your delivery details
+      and submit your order for confirmation.
+    </p>
   </div>
 
   <form id="order-form">
-    <label>Full Name</label>
-    <input type="text" name="customer_name" required placeholder="Your full name">
 
-    <label>Phone Number</label>
-    <input type="tel" name="phone" required placeholder="Your phone number">
+    <div class="form-row">
+      <div>
+        <label>Full name</label>
+        <input name="customer_name" required maxlength="100"
+          placeholder="Enter your full name">
+      </div>
 
-    <label>Delivery Address</label>
-    <textarea name="address" required placeholder="Full delivery address"></textarea>
+      <div>
+        <label>Phone number</label>
+        <input name="phone" type="tel" required maxlength="25"
+          placeholder="Enter phone number">
+      </div>
+    </div>
 
-    <label>Select Product</label>
-    <select name="product" id="product-select" required>
-      <option value="">Choose product</option>
-      <option value="Lungitox (Smokers Pride)">Lungitox</option>
-      <option value="EU Tea (Eliminate Ulcer)">EU Tea</option>
-    </select>
+    <label>Delivery address</label>
+    <textarea name="address" required maxlength="500"
+      placeholder="Enter your full delivery address"></textarea>
+
+    <div class="form-row">
+      <div>
+        <label>City / State</label>
+        <input name="city" required maxlength="100"
+          placeholder="e.g. Port Harcourt">
+      </div>
+
+      <div>
+        <label>Select product</label>
+        <select name="product" id="product-select" required>
+          <option value="">Choose product</option>
+        </select>
+      </div>
+    </div>
 
     <label>Quantity</label>
-    <input type="number" name="quantity" min="1" max="50" value="1" required>
+    <input name="quantity" type="number" min="1" max="50"
+      value="1" required>
+
+    <label>Additional instructions (optional)</label>
+    <textarea name="note" placeholder="Any delivery instructions?"></textarea>
 
     <label class="consent">
       <input type="checkbox" name="notification_consent">
-      I consent to my first name, city and order details being displayed in recent-order notifications.
+      I consent to my first name, city and order details being
+      displayed in recent-order notifications.
     </label>
 
-    <button type="submit" class="main-btn">SUBMIT ORDER</button>
-    <p id="form-message"></p>
+    <button type="submit" class="primary-btn submit-btn">
+      SUBMIT MY ORDER →
+    </button>
+
+    <p class="payment-note">PAYMENT METHOD: CASH ON DELIVERY</p>
+    <p id="form-message" aria-live="polite"></p>
+
   </form>
 </section>
 
+</main>
+
+
+<!-- FOOTER -->
+
 <footer>
-  <div class="logo">
-    <span class="logo-icon">JM</span>
-    <span>JOLS MEDIX</span>
+  <a href="#home" class="brand footer-brand">
+    <span class="brand-logo">JM</span>
+    <span>JOLS MEDIX<small>HERBAL WELLNESS</small></span>
+  </a>
+
+  <div class="footer-links">
+    <a href="#products">Products</a>
+    <a href="#videos">Videos</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#order">Order</a>
   </div>
-  <p>© 2026 JOLS MEDIX. All rights reserved.</p>
+
+  <p>© <span id="year"></span> JOLS MEDIX. All rights reserved.</p>
 </footer>
 
-<!-- AUTOMATED NOTIFICATION -->
-<div class="notification" id="notification" hidden>
-  <div class="notification-icon">✓</div>
-  <div class="notification-content">
-    <strong id="notification-title"></strong>
-    <p id="notification-message"></p>
-    <small id="notification-time"></small>
+
+<!-- FLOATING ORDER NOTIFICATION -->
+
+<div class="order-toast" id="order-toast" hidden>
+  <div class="toast-check">✓</div>
+
+  <div class="toast-details">
+    <strong id="toast-heading">Recent order</strong>
+    <p id="toast-message"></p>
+    <small id="toast-time"></small>
   </div>
-  <button id="close-notification" aria-label="Close">×</button>
+
+  <button id="toast-close" aria-label="Close">×</button>
 </div>
 
-<script src="app.js"></script>
 </body>
 </html>
