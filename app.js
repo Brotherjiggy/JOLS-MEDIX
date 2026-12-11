@@ -259,7 +259,7 @@ function initializeNotifications() {
       name: "Michael from Abuja",
       quantity: 2,
       product: "Lungitox",
-      minutes: 4,
+      minutes: 3,
       location: "Abuja, Nigeria",
       href: "#products"
     },
@@ -283,7 +283,7 @@ function initializeNotifications() {
       name: "Esther from Ibadan",
       quantity: 2,
       product: "The EU Tea",
-      minutes: 10,
+      minutes: 1,
       location: "Ibadan, Nigeria",
       href: "#products"
     },
@@ -291,7 +291,7 @@ function initializeNotifications() {
       name: "David from Owerri",
       quantity: 3,
       product: "Lungitox",
-      minutes: 12,
+      minutes: 2,
       location: "Owerri, Nigeria",
       href: "#products"
     },
@@ -299,7 +299,7 @@ function initializeNotifications() {
       name: "Rebecca from Warri",
       quantity: 1,
       product: "The EU Tea",
-      minutes: 14,
+      minutes: 4,
       location: "Warri, Nigeria",
       href: "#products"
     },
@@ -307,7 +307,7 @@ function initializeNotifications() {
       name: "Samuel from Kano",
       quantity: 5,
       product: "Lungitox",
-      minutes: 16,
+      minutes: 8,
       location: "Kano, Nigeria",
       href: "#products"
     },
@@ -315,7 +315,7 @@ function initializeNotifications() {
       name: "Victoria from Asaba",
       quantity: 2,
       product: "The EU Tea",
-      minutes: 18,
+      minutes: 1,
       location: "Asaba, Nigeria",
       href: "#products"
     },
@@ -323,7 +323,7 @@ function initializeNotifications() {
       name: "Jennifer from Uyo",
       quantity: 2,
       product: "Lungitox",
-      minutes: 20,
+      minutes: 3,
       location: "Uyo, Nigeria",
       href: "#products"
     },
@@ -331,7 +331,7 @@ function initializeNotifications() {
       name: "Samuel from Calabar",
       quantity: 1,
       product: "The EU Tea",
-      minutes: 22,
+      minutes: 2,
       location: "Calabar, Nigeria",
       href: "#products"
     },
@@ -339,7 +339,7 @@ function initializeNotifications() {
       name: "Faith from Abeokuta",
       quantity: 3,
       product: "Lungitox",
-      minutes: 25,
+      minutes: 6,
       location: "Abeokuta, Nigeria",
       href: "#products"
     },
@@ -347,7 +347,7 @@ function initializeNotifications() {
       name: "Joseph from Jos",
       quantity: 2,
       product: "The EU Tea",
-      minutes: 28,
+      minutes: 2,
       location: "Jos, Nigeria",
       href: "#products"
     }
