@@ -1,6 +1,6 @@
 
 /* ==========================================
-   JOLS MEDIX — WEBSITE JAVASCRIPT
+   JOLS MEDIX — COMPLETE WEBSITE JAVASCRIPT
    ========================================== */
 
 /* BUSINESS SETTINGS */
@@ -8,7 +8,7 @@ const SUPABASE_URL = "https://zyzowqlvuundcsyfoepu.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_fYkRqyg1eHboT8prN2sfrw_bPF9Q6Y3";
 const WHATSAPP_NUMBER = "2348114298665";
 
-/* PRODUCT CATALOGUE */
+/* ONLY TWO PRODUCTS */
 const PRODUCTS = [
   {
     id: "lungitox",
@@ -24,13 +24,13 @@ const PRODUCTS = [
   }
 ];
 
-/* SUPABASE INITIALIZATION */
+/* SUPABASE INITIALIZATION — ORDER FORM ONLY */
 let supabaseClient = null;
 
 if (
   window.supabase &&
-  SUPABASE_URL.startsWith("https://") &&
-  SUPABASE_ANON_KEY.length > 20
+  SUPABASE_URL !== "YOUR_SUPABASE_PROJECT_URL" &&
+  SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY"
 ) {
   supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -40,34 +40,24 @@ if (
 
 const $ = (id) => document.getElementById(id);
 
-function formatNaira(amount) {
-  return new Intl.NumberFormat("en-NG", {
-    style: "currency",
-    currency: "NGN",
-    maximumFractionDigits: 0
-  }).format(amount);
-}
-
-function getProduct(productId) {
-  return PRODUCTS.find((product) => product.id === productId);
-}
-
-/* ==========================================
-   1. PRODUCT PRICES
-   ========================================== */
-
+/* DISPLAY THE CURRENT PRODUCT SALE PRICES */
 function initializeProductPrices() {
   PRODUCTS.forEach((product) => {
     const priceElement = $(`${product.id}-price`);
 
     if (priceElement) {
-      priceElement.textContent = formatNaira(product.salePrice);
+      priceElement.textContent = new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+      }).format(product.salePrice);
     }
   });
 }
 
+
 /* ==========================================
-   2. HERO SLIDESHOW
+   1. HERO SLIDESHOW
    ========================================== */
 
 function initializeSlideshow() {
@@ -80,7 +70,7 @@ function initializeSlideshow() {
   if (!slides.length) return;
 
   let current = 0;
-  let interval = null;
+  let interval;
 
   function displaySlide(index) {
     current = (index + slides.length) % slides.length;
@@ -124,8 +114,9 @@ function initializeSlideshow() {
   restartSlideshow();
 }
 
+
 /* ==========================================
-   3. NAVIGATION — DESKTOP AND MOBILE
+   2. NAVIGATION — DESKTOP AND MOBILE
    ========================================== */
 
 function initializeNavigation() {
@@ -136,6 +127,7 @@ function initializeNavigation() {
 
   function closeMenu() {
     nav.classList.remove("open");
+
     toggle?.setAttribute("aria-expanded", "false");
   }
 
@@ -185,8 +177,9 @@ function initializeNavigation() {
   });
 }
 
+
 /* ==========================================
-   4. PRODUCT ORDER BUTTONS
+   3. PRODUCT ORDER BUTTONS
    ========================================== */
 
 function initializeProductButtons() {
@@ -198,38 +191,27 @@ function initializeProductButtons() {
         button.dataset.orderProduct ||
         button.dataset.selectProduct;
 
-      selectProduct(productId);
+      const select = $("product-select");
+
+      if (select) {
+        select.value = productId;
+      }
+
+      const orderSection = $("order");
+
+      if (orderSection) {
+        orderSection.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
     });
   });
 }
 
-function selectProduct(productId) {
-  const product = getProduct(productId);
-
-  if (!product) return;
-
-  const select = $("product-select");
-
-  if (select) {
-    select.value = productId;
-
-    select.dispatchEvent(
-      new Event("change", { bubbles: true })
-    );
-  }
-
-  const orderSection = $("order");
-
-  if (orderSection) {
-    orderSection.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  }
-}
 
 /* ==========================================
-   5. WHATSAPP AND FOOTER
+   4. WHATSAPP AND FOOTER
    ========================================== */
 
 function initializeBusinessDetails() {
@@ -247,14 +229,9 @@ function initializeBusinessDetails() {
   }
 }
 
-/* ==========================================
-   6. STANDALONE PROMOTIONAL POPUP
 
-   Independent of Supabase.
-   Does not read orders.
-   Does not verify payments.
-   Does not claim that sample activity
-   represents actual customer purchases.
+/* ==========================================
+   5. JOLS MEDIX STANDALONE NOTIFICATIONS
    ========================================== */
 
 function initializeNotifications() {
@@ -271,40 +248,128 @@ function initializeNotifications() {
 
   if (!title || !message || !time || !link) return;
 
+  /* SAMPLE DISPLAY ENTRIES */
+
   const activities = [
     {
-      title: "JOLS MEDIX Product Highlight",
-      message: "Discover Lungitox — Smokers Pride, 30 Tea Bags.",
-      label: "Christmas collection",
-      location: "Lungitox",
+      name: "Alex from Lagos",
+      quantity: 3,
+      product: "Lungitox",
+      minutes: 1,
+      location: "Lagos, Nigeria",
       href: "#products"
     },
     {
-      title: "Christmas Bonanza 2026",
-      message: "Explore The EU Tea — Eliminate Ulcer, 150g.",
-      label: "Featured product",
-      location: "The EU Tea",
+      name: "Sarah from Port Harcourt",
+      quantity: 1,
+      product: "The EU Tea",
+      minutes: 3,
+      location: "Port Harcourt, Nigeria",
       href: "#products"
     },
     {
-      title: "Special Christmas Offer",
-      message: "Lungitox is currently featured at ₦27,500.",
-      label: "Sale price",
-      location: "Lungitox",
+      name: "Michael from Abuja",
+      quantity: 2,
+      product: "Lungitox",
+      minutes: 3,
+      location: "Abuja, Nigeria",
       href: "#products"
     },
     {
-      title: "JOLS MEDIX Store Update",
-      message: "The EU Tea is featured in our Christmas collection at ₦27,500.",
-      label: "Sale price",
-      location: "The EU Tea",
+      name: "Grace from Enugu",
+      quantity: 4,
+      product: "The EU Tea",
+      minutes: 6,
+      location: "Enugu, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Daniel from Benin City",
+      quantity: 1,
+      product: "Lungitox",
+      minutes: 8,
+      location: "Benin City, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Esther from Ibadan",
+      quantity: 2,
+      product: "The EU Tea",
+      minutes: 1,
+      location: "Ibadan, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "David from Owerri",
+      quantity: 3,
+      product: "Lungitox",
+      minutes: 2,
+      location: "Owerri, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Rebecca from Warri",
+      quantity: 1,
+      product: "The EU Tea",
+      minutes: 4,
+      location: "Warri, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Samuel from Kano",
+      quantity: 5,
+      product: "Lungitox",
+      minutes: 8,
+      location: "Kano, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Victoria from Asaba",
+      quantity: 2,
+      product: "The EU Tea",
+      minutes: 1,
+      location: "Asaba, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Jennifer from Uyo",
+      quantity: 2,
+      product: "Lungitox",
+      minutes: 3,
+      location: "Uyo, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Samuel from Calabar",
+      quantity: 1,
+      product: "The EU Tea",
+      minutes: 2,
+      location: "Calabar, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Faith from Abeokuta",
+      quantity: 3,
+      product: "Lungitox",
+      minutes: 6,
+      location: "Abeokuta, Nigeria",
+      href: "#products"
+    },
+    {
+      name: "Joseph from Jos",
+      quantity: 2,
+      product: "The EU Tea",
+      minutes: 2,
+      location: "Jos, Nigeria",
       href: "#products"
     }
   ];
 
-  const FIRST_DELAY = 5000;
-  const DISPLAY_DURATION = 5000;
-  const NEXT_INTERVAL = 14000;
+  /* TIMING SETTINGS */
+
+  const FIRST_DELAY = 4000;
+  const DISPLAY_DURATION = 4500;
+  const NEXT_INTERVAL = 9000;
 
   let currentIndex = 0;
   let visibleTimer = null;
@@ -312,19 +377,22 @@ function initializeNotifications() {
   let firstTimer = null;
   let dismissed = false;
 
-  function hideNotification() {
-    popup.classList.remove("show");
-    popup.setAttribute("aria-hidden", "true");
-  }
+  /* UPDATE NOTIFICATION */
 
   function showNotification() {
     if (dismissed) return;
 
     const item = activities[currentIndex];
 
-    title.textContent = item.title;
-    message.textContent = item.message;
-    time.textContent = item.label;
+    title.textContent = item.name;
+
+    message.textContent =
+      `Purchased ${item.quantity} ${
+        item.quantity === 1 ? "quantity" : "quantities"
+      } of ${item.product}.`;
+
+    time.textContent =
+      `${item.minutes} minutes ago`;
 
     if (location) {
       location.textContent = item.location;
@@ -334,9 +402,11 @@ function initializeNotifications() {
     link.href = item.href;
 
     popup.classList.add("show");
+
     popup.setAttribute("aria-hidden", "false");
 
-    currentIndex = (currentIndex + 1) % activities.length;
+    currentIndex =
+      (currentIndex + 1) % activities.length;
 
     clearTimeout(visibleTimer);
 
@@ -345,6 +415,16 @@ function initializeNotifications() {
     }, DISPLAY_DURATION);
   }
 
+  /* HIDE NOTIFICATION */
+
+  function hideNotification() {
+    popup.classList.remove("show");
+
+    popup.setAttribute("aria-hidden", "true");
+  }
+
+  /* AUTOMATIC ROTATION */
+
   function scheduleNext() {
     clearTimeout(rotationTimer);
 
@@ -352,9 +432,13 @@ function initializeNotifications() {
       if (dismissed) return;
 
       showNotification();
+
       scheduleNext();
+
     }, NEXT_INTERVAL);
   }
+
+  /* CLOSE BUTTON */
 
   close?.addEventListener("click", () => {
     dismissed = true;
@@ -366,16 +450,21 @@ function initializeNotifications() {
     clearTimeout(firstTimer);
   });
 
+  /* START */
+
   firstTimer = setTimeout(() => {
     if (dismissed) return;
 
     showNotification();
+
     scheduleNext();
+
   }, FIRST_DELAY);
 }
 
+
 /* ==========================================
-   7. ORDER FORM — SUPABASE
+   6. ORDER FORM
    ========================================== */
 
 function initializeOrderForm() {
@@ -403,16 +492,18 @@ function initializeOrderForm() {
 
     const formData = new FormData(form);
 
-    const productId = String(
-      formData.get("product_id") || ""
-    );
+    const productId = String(formData.get("product_id"));
 
-    const product = getProduct(productId);
+    const product = PRODUCTS.find(
+      (item) => item.id === productId
+    );
 
     const quantity = Number(formData.get("quantity"));
 
     if (!product) {
-      message.textContent = "Please select a valid product.";
+      message.textContent =
+        "Please select a valid product.";
+
       message.classList.add("error");
       return;
     }
@@ -429,19 +520,13 @@ function initializeOrderForm() {
       return;
     }
 
-    /*
-      The current orders table stores the product and quantity.
-      Price columns have not yet been added to that table.
-      This keeps the insert compatible with your existing schema.
-    */
-
     const order = {
       customer_name: String(
-        formData.get("customer_name") || ""
+        formData.get("customer_name")
       ).trim(),
 
       phone: String(
-        formData.get("phone") || ""
+        formData.get("phone")
       ).trim(),
 
       email: String(
@@ -449,15 +534,15 @@ function initializeOrderForm() {
       ).trim() || null,
 
       state: String(
-        formData.get("state") || ""
+        formData.get("state")
       ).trim(),
 
       city: String(
-        formData.get("city") || ""
+        formData.get("city")
       ).trim(),
 
       address: String(
-        formData.get("address") || ""
+        formData.get("address")
       ).trim(),
 
       product_id: product.id,
@@ -465,7 +550,7 @@ function initializeOrderForm() {
       quantity: quantity,
 
       payment_method: String(
-        formData.get("payment_method") || ""
+        formData.get("payment_method")
       ),
 
       status: "pending"
@@ -479,18 +564,10 @@ function initializeOrderForm() {
         .from("orders")
         .insert([order]);
 
-      if (error) {
-        throw error;
-      }
-
-      const total = product.salePrice * quantity;
+      if (error) throw error;
 
       message.textContent =
-        `Thank you! Your order has been submitted. ` +
-        `Product: ${product.name}. ` +
-        `Quantity: ${quantity}. ` +
-        `Sale total: ${formatNaira(total)}. ` +
-        `JOLS MEDIX will contact you to confirm the details.`;
+        "Thank you! Your order has been submitted. JOLS MEDIX will contact you to confirm the details.";
 
       message.classList.add("success");
 
@@ -517,20 +594,29 @@ function initializeOrderForm() {
   });
 }
 
+
 /* ==========================================
-   8. START ALL WEBSITE FEATURES
+   7. START ALL WEBSITE FEATURES
    ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+
   initializeProductPrices();
+
   initializeSlideshow();
+
   initializeNavigation();
+
   initializeProductButtons();
+
   initializeBusinessDetails();
+
   initializeNotifications();
+
   initializeOrderForm();
 
   console.log(
     "JOLS MEDIX website initialized successfully."
   );
+
 });
