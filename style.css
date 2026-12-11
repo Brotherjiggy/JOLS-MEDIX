@@ -516,6 +516,7 @@ button {
   gap: 15px;
 }
 
+/* PRODUCT PRICES — ONLY PRICE-RELATED ADDITION */
 .product-price-block {
   display: flex;
   flex-direction: column;
@@ -833,36 +834,51 @@ button {
   font-size: 14px;
 }
 
-/* STANDALONE PROMOTIONAL NOTIFICATION */
+
+/* =========================================
+   JOLS MEDIX - LIVE PURCHASE NOTIFICATION
+========================================= */
+
 .purchase-notification {
   position: fixed;
   bottom: 25px;
   left: 22px;
   z-index: 999999;
+
   width: 340px;
   max-width: calc(100vw - 32px);
+
   padding: 16px 15px 14px;
+
   display: flex;
   flex-direction: column;
   gap: 12px;
+
   background: #ffffff;
   color: #202820;
+
   border: 1px solid rgba(27, 112, 68, 0.12);
   border-radius: 13px;
+
   box-shadow:
     0 12px 35px rgba(0, 0, 0, 0.10),
     0 3px 10px rgba(0, 0, 0, 0.04);
+
   font-family: inherit;
+
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+
   transform: translate3d(-25px, 12px, 0);
+
   transition:
     opacity 0.4s ease,
     transform 0.4s cubic-bezier(.2,.8,.2,1),
     visibility 0.4s ease;
 }
 
+/* SHOW NOTIFICATION */
 .purchase-notification.show {
   opacity: 1;
   visibility: visible;
@@ -870,6 +886,7 @@ button {
   transform: translate3d(0, 0, 0);
 }
 
+/* TOP SECTION */
 .purchase-notification .notification-top {
   display: flex;
   align-items: center;
@@ -877,20 +894,26 @@ button {
   padding-right: 20px;
 }
 
+/* PRODUCT ICON */
 .purchase-product-icon {
   width: 43px;
   height: 43px;
   min-width: 43px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   background: #eaf5ed;
   color: #167443;
+
   border-radius: 11px;
+
   font-size: 25px;
   font-weight: 700;
 }
 
+/* CUSTOMER DETAILS */
 .purchase-notification .purchase-details {
   display: flex;
   flex-direction: column;
@@ -910,15 +933,18 @@ button {
   color: #818981;
 }
 
+/* VERIFIED INDICATOR */
 .verified-indicator {
   color: #16834d;
   font-weight: 800;
   margin-right: 3px;
 }
 
+/* PURCHASE MESSAGE */
 .purchase-notification .purchase-message {
   margin: 0;
   padding: 0;
+
   font-size: 12px;
   line-height: 1.65;
   color: #555f57;
@@ -929,20 +955,24 @@ button {
   font-weight: 700;
 }
 
+/* FOOTER */
 .purchase-notification .purchase-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+
   border-top: 1px solid #edf0ed;
   padding-top: 11px;
 }
 
+/* TIME AND LOCATION */
 .purchase-activity {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 5px;
+
   font-size: 10px;
   color: #858d86;
 }
@@ -959,9 +989,11 @@ button {
   color: #c1c8c2;
 }
 
+/* VIEW PRODUCT LINK */
 .purchase-notification #notification-link {
   flex-shrink: 0;
   color: #167443;
+
   font-size: 10px;
   font-weight: 700;
   text-decoration: none;
@@ -973,20 +1005,26 @@ button {
   text-decoration: underline;
 }
 
+/* CLOSE BUTTON */
 .purchase-notification .notification-close {
   position: absolute;
   top: 9px;
   right: 10px;
+
   width: 23px;
   height: 23px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   border: none;
   background: transparent;
+
   color: #a1aaa2;
   font-size: 19px;
   line-height: 1;
+
   cursor: pointer;
   transition: color 0.2s ease;
 }
@@ -995,20 +1033,47 @@ button {
   color: #202820;
 }
 
-/* RESPONSIVE */
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 480px) {
+  .purchase-notification {
+    left: 12px;
+    bottom: 14px;
+
+    width: calc(100vw - 24px);
+    max-width: 360px;
+
+    padding: 14px 13px 12px;
+    border-radius: 12px;
+  }
+
+  .purchase-notification .purchase-details strong {
+    font-size: 12px;
+  }
+
+  .purchase-notification .purchase-message {
+    font-size: 11px;
+  }
+
+  .purchase-activity {
+    font-size: 9px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .purchase-notification {
+    transition: none;
+  }
+}
+
 @media (max-width: 850px) {
   .header { padding: 0 5%; }
   .nav { gap: 18px; }
   .hero-slideshow { min-height: 500px; }
-
   .products-section,
   .video-section,
   .how-section,
-  .order-section {
-    padding-left: 6%;
-    padding-right: 6%;
-  }
-
+  .order-section { padding-left: 6%; padding-right: 6%; }
   .product-photo { height: 410px; }
 }
 
@@ -1093,17 +1158,9 @@ button {
     font-size: 8px;
   }
 
-  .video-section {
-    padding-top: 55px;
-    padding-bottom: 60px;
-  }
-
+  .video-section { padding-top: 55px; padding-bottom: 60px; }
   .video-frame { border-width: 4px; }
-
-  .products-section {
-    padding-top: 65px;
-    padding-bottom: 65px;
-  }
+  .products-section { padding-top: 65px; padding-bottom: 65px; }
 
   .products-grid {
     grid-template-columns: 1fr;
@@ -1118,10 +1175,7 @@ button {
     max-width: 480px;
   }
 
-  .how-section {
-    padding-top: 65px;
-    padding-bottom: 65px;
-  }
+  .how-section { padding-top: 65px; padding-bottom: 65px; }
 
   .order-section {
     grid-template-columns: 1fr;
@@ -1146,50 +1200,12 @@ button {
     flex-direction: column;
     align-items: flex-start;
   }
-
-  .purchase-notification {
-    left: 12px;
-    bottom: 14px;
-    width: calc(100vw - 24px);
-    max-width: 360px;
-    padding: 14px 13px 12px;
-    border-radius: 12px;
-  }
-
-  .purchase-notification .purchase-details strong {
-    font-size: 12px;
-  }
-
-  .purchase-notification .purchase-message {
-    font-size: 11px;
-  }
-
-  .purchase-activity {
-    font-size: 9px;
-  }
 }
 
 @media (max-width: 390px) {
   .brand-name { font-size: 15px; }
   .product-photo { height: 390px; }
   .form-two { grid-template-columns: 1fr; gap: 0; }
-  .product-actions {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+  .product-actions { align-items: flex-start; flex-direction: column; }
   .product-order { width: 100%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .purchase-notification {
-    transition: none;
-  }
-
-  .marquee-track {
-    animation: none;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
 }
