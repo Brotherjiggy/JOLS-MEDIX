@@ -3,316 +3,413 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover JOLS MEDIX products and place your order online.">
-  <meta name="theme-color" content="#102d24">
-  <title>JOLS MEDIX | Wellness & Everyday Care</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the JOLS MEDIX product collection and place your order online.">
+  <meta name="theme-color" content="#073b2b">
+  <title>JOLS MEDIX | Christmas Bonanza 2026</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js" defer></script>
 </head>
 
 <body>
-  <div class="top-strip">
-    <p>Welcome to JOLS MEDIX</p>
-    <p>Convenient ordering · payment on delivery</p>
+  <!-- CHRISTMAS ANNOUNCEMENT -->
+  <div class="christmas-marquee">
+    <div class="marquee-track">
+      <span>✦ CHRISTMAS BONANZA 2026</span>
+      <span>✦ EXPLORE THE JOLS MEDIX COLLECTION</span>
+      <span>✦ DELIVERY OPTIONS AVAILABLE</span>
+      <span>✦ PAYMENT ON DELIVERY</span>
+      <span>✦ CHRISTMAS BONANZA 2026</span>
+      <span>✦ EXPLORE THE JOLS MEDIX COLLECTION</span>
+      <span>✦ DELIVERY OPTIONS AVAILABLE</span>
+      <span>✦ PAYMENT ON DELIVERY</span>
+    </div>
   </div>
 
-  <header class="site-header">
+  <!-- HEADER -->
+  <header class="header">
     <a class="brand" href="#home" aria-label="JOLS MEDIX home">
-      <span class="brand-mark">J</span>
-      <span>JOLS <strong>MEDIX</strong></span>
+      <span class="brand-symbol">JM</span>
+      <span class="brand-name">JOLS <strong>MEDIX</strong></span>
     </a>
 
-    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+    <button class="menu-toggle" id="menu-toggle"
+      aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
 
-    <nav class="main-nav" id="main-nav">
+    <nav class="nav" id="main-nav">
       <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
+      <a href="#products">Our products</a>
       <a href="#how-to-order">How to order</a>
-      <a href="#contact">Contact</a>
-      <a class="nav-order" href="#order">Order now</a>
+      <a href="#order" class="nav-cta">Order now</a>
     </nav>
   </header>
 
   <main>
+    <!-- HERO SLIDESHOW -->
     <section class="hero" id="home">
-      <div class="hero-copy">
-        <span class="eyebrow">WELCOME TO JOLS MEDIX</span>
-        <h1>Make room for <em>better everyday choices.</em></h1>
-        <p>
-          Explore our product collection and enjoy a convenient,
-          straightforward ordering experience with JOLS MEDIX.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#products">Explore products</a>
-          <a class="button button-outline" href="#how-to-order">How it works</a>
-        </div>
-        <div class="hero-note">
-          <span class="note-dot"></span>
-          payment on delivery.
-        </div>
-      </div>
+      <div class="hero-slideshow" id="hero-slideshow">
 
-      <div class="hero-visual">
-        <div class="hero-slideshow" id="hero-slideshow">
-          <article class="hero-slide active">
-            <img src="images/lungitox.jpg" alt="Lungitox product">
-            <div class="slide-caption">
-              <span>FEATURED PRODUCT</span>
-              <h2>Lungitox</h2>
-              <a href="#order" data-slide-product="lungitox">Order this product ↗</a>
-            </div>
-          </article>
+        <!-- SLIDE 1: SANTA CHRISTMAS CAMPAIGN -->
+        <article class="hero-slide active">
+          <img
+            src="images/christmas-santa-jols.png"
+            alt="Santa presenting JOLS MEDIX Lungitox and EU Tea products"
+            class="hero-image santa-image">
 
-          <article class="hero-slide">
-            <img src="images/eu-tea.jpg" alt="EU Tea product">
-            <div class="slide-caption">
-              <span>EXPLORE THE COLLECTION</span>
-              <h2>EU Tea</h2>
-              <a href="#order" data-slide-product="eu-tea">Order this product ↗</a>
-            </div>
-          </article>
+          <div class="hero-overlay"></div>
 
-          <article class="hero-slide">
-            <img src="images/product-3.jpg" alt="Featured JOLS MEDIX product">
-            <div class="slide-caption">
-              <span>FROM JOLS MEDIX</span>
-              <h2>Discover more</h2>
-              <a href="#products">View all products ↗</a>
-            </div>
-          </article>
-
-          <button class="slide-arrow slide-prev" type="button" aria-label="Previous slide">‹</button>
-          <button class="slide-arrow slide-next" type="button" aria-label="Next slide">›</button>
-          <div class="slide-indicators" id="slide-indicators">
-            <button class="slide-dot active" aria-label="Go to slide 1"></button>
-            <button class="slide-dot" aria-label="Go to slide 2"></button>
-            <button class="slide-dot" aria-label="Go to slide 3"></button>
+          <div class="hero-copy">
+            <span class="hero-kicker">THE JOLS MEDIX DECEMBER CELEBRATION</span>
+            <h1>Christmas <em>Bonanza!</em></h1>
+            <p>Celebrate the season with the JOLS MEDIX product collection.</p>
+            <a href="#products" class="hero-button">Explore the collection</a>
           </div>
+
+          <div class="hero-bottom-label">
+            <span>JOLS MEDIX</span>
+            <span>CHRISTMAS BONANZA 2026</span>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: LUNGITOX -->
+        <article class="hero-slide product-hero-slide">
+          <img
+            src="images/lungitox.jpg"
+            alt="JOLS MEDIX Lungitox product package"
+            class="hero-image">
+
+          <div class="hero-overlay"></div>
+
+          <div class="hero-copy">
+            <span class="hero-kicker">JOLS MEDIX PRODUCT COLLECTION</span>
+            <h2>Lungitox</h2>
+            <p>Smokers Pride · 30 Tea Bags</p>
+            <a href="#order" class="hero-button" data-select-product="lungitox">
+              Order Lungitox
+            </a>
+          </div>
+
+          <div class="hero-bottom-label">
+            <span>LUNGITOX</span>
+            <span>30 TEA BAGS</span>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: EU TEA -->
+        <article class="hero-slide product-hero-slide">
+          <img
+            src="images/eu-tea.jpg"
+            alt="JOLS MEDIX EU Tea product package"
+            class="hero-image">
+
+          <div class="hero-overlay"></div>
+
+          <div class="hero-copy">
+            <span class="hero-kicker">JOLS MEDIX PRODUCT COLLECTION</span>
+            <h2>The EU Tea</h2>
+            <p>Eliminate Ulcer · 150g Herbal Powder</p>
+            <a href="#order" class="hero-button" data-select-product="eu-tea">
+              Order EU Tea
+            </a>
+          </div>
+
+          <div class="hero-bottom-label">
+            <span>THE EU TEA</span>
+            <span>150G</span>
+          </div>
+        </article>
+
+        <button class="slide-arrow previous" id="slide-prev"
+          type="button" aria-label="Previous slide">‹</button>
+
+        <button class="slide-arrow next" id="slide-next"
+          type="button" aria-label="Next slide">›</button>
+
+        <div class="slide-dots" id="slide-dots">
+          <button class="slide-dot active" aria-label="Slide 1"></button>
+          <button class="slide-dot" aria-label="Slide 2"></button>
+          <button class="slide-dot" aria-label="Slide 3"></button>
         </div>
-        <div class="floating-tag"><span>✦</span> Discover the collection</div>
       </div>
     </section>
 
-    <section class="benefits">
-      <div class="benefit">
-        <span class="benefit-icon">✦</span>
-        <div><strong>Easy ordering</strong><small>A simple online order process</small></div>
+    <!-- DELIVERY / PAYMENT STRIP -->
+    <div class="service-strip">
+      <span>✦ DELIVERY OPTIONS AVAILABLE</span>
+      <span>✦ PAYMENT ON DELIVERY</span>
+      <span>✦ ORDER CONFIRMATION BEFORE DISPATCH</span>
+    </div>
+
+    <!-- PROMOTIONAL VIDEO: DIRECTLY AFTER HERO -->
+    <section class="video-section" id="brand-video">
+      <div class="video-heading">
+        <span class="eyebrow">A CLOSER LOOK</span>
+        <h2>Discover JOLS MEDIX</h2>
+        <p>Watch our product presentation.</p>
       </div>
-      <div class="benefit">
-        <span class="benefit-icon">⌂</span>
-        <div><strong>Delivery options</strong><small>Delivery arrangements confirmed with you</small></div>
-      </div>
-      <div class="benefit">
-        <span class="benefit-icon">₦</span>
-        <div><strong>Payment flexibility</strong><small>payment on delivery</small></div>
+
+      <div class="video-frame">
+        <video
+          id="jols-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="images/christmas-santa-jols.png">
+          <source src="videos/jols-ad-1.mp4" type="video/mp4">
+        </video>
       </div>
     </section>
 
-    <section class="section products-section" id="products">
+    <!-- ONLY TWO PRODUCTS -->
+    <section class="products-section" id="products">
       <div class="section-heading">
-        <div>
-          <span class="eyebrow">THE COLLECTION</span>
-          <h2>Explore our products</h2>
-          <p>Browse the JOLS MEDIX collection and choose what you would like to order.</p>
-        </div>
-        <span class="product-count" id="product-count">0 products</span>
+        <span class="eyebrow">THE JOLS MEDIX COLLECTION</span>
+        <h2>Explore our products</h2>
+        <p>Discover the products currently available in our collection.</p>
       </div>
-      <div class="product-grid" id="product-grid"></div>
+
+      <div class="products-grid">
+
+        <article class="product-card">
+          <div class="product-photo">
+            <img src="images/lungitox.jpg"
+              alt="Lungitox Smokers Pride, 30 tea bags"
+              loading="lazy">
+            <span class="product-tag">JOLS MEDIX</span>
+          </div>
+
+          <div class="product-details">
+            <span class="product-category">HERBAL TEA</span>
+            <h3>Lungitox</h3>
+            <p class="product-subtitle">Smokers Pride · 30 Tea Bags</p>
+            <p class="product-description">
+              Explore Lungitox from the JOLS MEDIX product collection.
+            </p>
+            <div class="product-actions">
+              <span class="product-price" id="lungitox-price">Contact for price</span>
+              <button class="product-order"
+                type="button" data-order-product="lungitox">
+                Order this product →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-photo">
+            <img src="images/eu-tea.jpg"
+              alt="JOLS MEDIX EU Tea, 150g herbal powder"
+              loading="lazy">
+            <span class="product-tag">JOLS MEDIX</span>
+          </div>
+
+          <div class="product-details">
+            <span class="product-category">HERBAL POWDER</span>
+            <h3>The EU Tea</h3>
+            <p class="product-subtitle">Eliminate Ulcer · 150g</p>
+            <p class="product-description">
+              Explore The EU Tea from the JOLS MEDIX product collection.
+            </p>
+            <div class="product-actions">
+              <span class="product-price" id="eu-tea-price">Contact for price</span>
+              <button class="product-order"
+                type="button" data-order-product="eu-tea">
+                Order this product →
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
     </section>
 
-    <section class="about-section" id="about">
-      <div class="about-image">
-        <div class="about-image-inner">
-          <span>JOLS MEDIX</span>
-          <strong>Thoughtful service.<br>Convenient ordering.</strong>
-        </div>
-      </div>
-      <div class="about-copy">
-        <span class="eyebrow">ABOUT JOLS MEDIX</span>
-        <h2>A simpler way to explore and order.</h2>
-        <p>
-          JOLS MEDIX provides an easy online space to explore our available
-          products and submit an order. Our team can confirm product
-          availability, delivery arrangements and payment details with you.
-        </p>
-        <a class="text-link" href="#order">Place an order <span>→</span></a>
-      </div>
-    </section>
-
-    <section class="video-section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">TAKE A CLOSER LOOK</span>
-          <h2>Discover JOLS MEDIX</h2>
-          <p>Watch our product and brand videos.</p>
-        </div>
-      </div>
-      <div class="video-grid">
-        <div class="video-card">
-          <video controls preload="metadata" playsinline>
-            <source src="videos/jols-ad-1.mp4" type="video/mp4">
-            Your browser does not support video playback.
-          </video>
-          <h3>JOLS MEDIX introduction</h3>
-        </div>
-        <div class="video-card">
-          <video controls preload="metadata" playsinline>
-            <source src="videos/jols-ad-2.mp4" type="video/mp4">
-            Your browser does not support video playback.
-          </video>
-          <h3>Product showcase</h3>
-        </div>
-      </div>
-    </section>
-
+    <!-- HOW TO ORDER -->
     <section class="how-section" id="how-to-order">
-      <div class="section-heading centered">
-        <span class="eyebrow">SIMPLE & STRAIGHTFORWARD</span>
-        <h2>How to place your order</h2>
+      <div class="section-heading">
+        <span class="eyebrow">SIMPLE ORDERING</span>
+        <h2>How to order</h2>
         <p>Three simple steps to get started.</p>
       </div>
+
       <div class="steps-grid">
         <article class="step-card">
           <span>01</span>
           <h3>Choose your product</h3>
-          <p>Explore the collection and select the item you want.</p>
+          <p>Explore the JOLS MEDIX collection and select your product.</p>
         </article>
+
         <article class="step-card">
           <span>02</span>
-          <h3>Submit your details</h3>
-          <p>Complete the order form with your contact and delivery information.</p>
+          <h3>Complete the form</h3>
+          <p>Enter your contact and delivery details accurately.</p>
         </article>
+
         <article class="step-card">
           <span>03</span>
           <h3>Confirm your order</h3>
-          <p>Our team will contact you to confirm availability and delivery details.</p>
+          <p>Our team will contact you to confirm availability and delivery.</p>
         </article>
       </div>
     </section>
 
+    <!-- ORDER FORM -->
     <section class="order-section" id="order">
       <div class="order-intro">
-        <span class="eyebrow">READY WHEN YOU ARE</span>
+        <span class="eyebrow">CHRISTMAS BONANZA 2026</span>
         <h2>Place your order.</h2>
-        <p>Fill in the form and our team will follow up to confirm your order.</p>
-        <div class="order-promise">
+        <p>
+          Select your preferred product and submit your details.
+          Our team will contact you to confirm the order.
+        </p>
+
+        <div class="order-note">
           <span>✓</span>
-          <p><strong>payment on delivery</strong><br>Available in all delivery locations. Confirmation is required.</p>
+          <div>
+            <strong>Payment options</strong>
+            <p>Payment on delivery.</p>
+          </div>
         </div>
-        <div class="order-promise">
+
+        <div class="order-note">
           <span>✓</span>
-          <p><strong>Order confirmation</strong><br>We will contact you before dispatch.</p>
+          <div>
+            <strong>Order confirmation</strong>
+            <p>We will confirm the order and delivery arrangements with you.</p>
+          </div>
         </div>
       </div>
 
       <form class="order-form" id="order-form">
         <h3>Customer order form</h3>
-        <p class="form-subtitle">Fields marked with * are required.</p>
+        <p class="form-help">Please complete the required fields.</p>
 
-        <div class="form-row">
-          <label for="customer-name">Full name *</label>
-          <input id="customer-name" name="customer_name" type="text" placeholder="Enter your full name" required maxlength="100">
-        </div>
+        <label for="customer-name">Full name *</label>
+        <input id="customer-name" name="customer_name"
+          type="text" maxlength="100" required placeholder="Your full name">
 
-        <div class="form-row two-columns">
+        <div class="form-two">
           <div>
             <label for="customer-phone">Phone number *</label>
-            <input id="customer-phone" name="phone" type="tel" placeholder="e.g. 08012345678" required maxlength="25">
+            <input id="customer-phone" name="phone"
+              type="tel" maxlength="25" required placeholder="08012345678">
           </div>
           <div>
             <label for="customer-email">Email address</label>
-            <input id="customer-email" name="email" type="email" placeholder="Optional">
+            <input id="customer-email" name="email"
+              type="email" placeholder="Optional">
           </div>
         </div>
 
-        <div class="form-row two-columns">
+        <div class="form-two">
           <div>
             <label for="customer-state">State *</label>
-            <input id="customer-state" name="state" type="text" placeholder="Your state" required maxlength="80">
+            <input id="customer-state" name="state"
+              type="text" maxlength="80" required placeholder="Your state">
           </div>
           <div>
             <label for="customer-city">City / town *</label>
-            <input id="customer-city" name="city" type="text" placeholder="Your city" required maxlength="80">
+            <input id="customer-city" name="city"
+              type="text" maxlength="80" required placeholder="Your city">
           </div>
         </div>
 
-        <div class="form-row">
-          <label for="customer-address">Delivery address *</label>
-          <textarea id="customer-address" name="address" rows="3" placeholder="Enter your complete delivery address" required maxlength="500"></textarea>
-        </div>
+        <label for="customer-address">Delivery address *</label>
+        <textarea id="customer-address" name="address"
+          rows="3" maxlength="500" required
+          placeholder="Enter your delivery address"></textarea>
 
-        <div class="form-row two-columns">
+        <div class="form-two">
           <div>
-            <label for="product-select">Choose product *</label>
+            <label for="product-select">Select product *</label>
             <select id="product-select" name="product_id" required>
-              <option value="">Select a product</option>
+              <option value="">Choose a product</option>
+              <option value="lungitox">Lungitox — 30 Tea Bags</option>
+              <option value="eu-tea">The EU Tea — 150g</option>
             </select>
           </div>
           <div>
-            <label for="product-quantity">Quantity *</label>
-            <input id="product-quantity" name="quantity" type="number" min="1" max="50" value="1" required>
+            <label for="quantity">Quantity *</label>
+            <input id="quantity" name="quantity"
+              type="number" min="1" max="50" value="1" required>
           </div>
         </div>
 
-        <div class="form-row">
-          <label for="payment-method">Preferred payment method *</label>
-          <select id="payment-method" name="payment_method" required>
-            <option value="cash_on_delivery">payment on delivery (where available)</option>
-            <option value="confirm_with_me">Please contact me to confirm payment options</option>
-          </select>
-        </div>
+        <label for="payment-method">Preferred payment method *</label>
+        <select id="payment-method" name="payment_method" required>
+          <option value="cash_on_delivery">Payment on delivery, if available</option>
+          <option value="confirm_with_me">Contact me to confirm payment options</option>
+        </select>
 
-        <label class="consent-check">
+        <label class="consent">
           <input type="checkbox" id="order-consent" required>
-          <span>I confirm that the information I provided is accurate and agree to be contacted about this order. *</span>
+          <span>I confirm that my details are correct and agree to be contacted about this order.</span>
         </label>
 
-        <button class="button button-primary submit-btn" type="submit">Submit my order</button>
-        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-        <p class="privacy-note">Your order details are used to process and follow up on your request.</p>
+        <button class="submit-button" id="submit-button" type="submit">
+          Submit my order
+        </button>
+
+        <p id="form-message" class="form-message"
+          role="status" aria-live="polite"></p>
+
+        <small class="privacy-note">
+          Your details are used to process and follow up on your order.
+        </small>
       </form>
     </section>
 
+    <!-- CONTACT -->
     <section class="contact-section" id="contact">
       <div>
-        <span class="eyebrow">NEED ASSISTANCE?</span>
-        <h2>Have a question before ordering?</h2>
-        <p>Contact JOLS MEDIX for product availability and delivery enquiries.</p>
+        <span class="eyebrow">JOLS MEDIX</span>
+        <h2>We're happy to assist.</h2>
+        <p>Contact us for product and delivery enquiries.</p>
       </div>
-      <a class="button button-light" id="whatsapp-link" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+      <a href="https://wa.me/23408114298665"
+        id="whatsapp-link" class="whatsapp-button"
+        target="_blank" rel="noopener">
+        <span>◉</span> Chat with us on WhatsApp
+      </a>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <a class="brand footer-brand" href="#home">
-      <span class="brand-mark">J</span>
-      <span>JOLS <strong>MEDIX</strong></span>
+      <span class="brand-symbol">JM</span>
+      <span class="brand-name">JOLS <strong>MEDIX</strong></span>
     </a>
     <p>© <span id="year"></span> JOLS MEDIX. All rights reserved.</p>
     <a href="#home">Back to top ↑</a>
   </footer>
 
-  <div class="activity-toast" id="activity-toast" role="status" aria-live="polite">
-    <button class="toast-close" id="toast-close" type="button" aria-label="Close notification">×</button>
-    <span class="toast-kicker">ACTIVITY · REVIEWS</span>
-    <div class="toast-content">
-      <span class="toast-avatar" id="toast-avatar">J</span>
+  <!-- RECURRING PROMOTIONAL NOTIFICATION -->
+  <aside class="notification" id="site-notification"
+    role="status" aria-live="polite" aria-hidden="true">
+    <button type="button" class="notification-close"
+      id="notification-close" aria-label="Close notification">×</button>
+
+    <div class="notification-top">
+      <span class="notification-icon">✦</span>
       <div>
-        <strong id="toast-heading">activity</strong>
-        <p id="toast-message">A activity message.</p>
-        <small id="toast-time">enquiry only</small>
+        <strong id="notification-title">JOLS MEDIX</strong>
+        <small id="notification-time">Christmas Bonanza 2026</small>
       </div>
     </div>
-  </div>
+
+    <p id="notification-message">
+      Discover the JOLS MEDIX Christmas collection.
+    </p>
+
+    <a href="#products" id="notification-link">Explore products →</a>
+  </aside>
+
 </body>
 </html>
