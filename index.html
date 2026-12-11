@@ -18,7 +18,6 @@
 </head>
 
 <body>
-  <!-- CHRISTMAS ANNOUNCEMENT -->
   <div class="christmas-marquee">
     <div class="marquee-track">
       <span>✦ CHRISTMAS BONANZA 2026</span>
@@ -32,7 +31,6 @@
     </div>
   </div>
 
-  <!-- HEADER -->
   <header class="header">
     <a class="brand" href="#home" aria-label="JOLS MEDIX home">
       <span class="brand-symbol">JM</span>
@@ -40,7 +38,7 @@
     </a>
 
     <button class="menu-toggle" id="menu-toggle"
-      aria-label="Toggle navigation" aria-expanded="false">
+      type="button" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
 
@@ -53,15 +51,12 @@
   </header>
 
   <main>
-    <!-- HERO SLIDESHOW -->
     <section class="hero" id="home">
       <div class="hero-slideshow" id="hero-slideshow">
 
-        <!-- SLIDE 1: SANTA CHRISTMAS CAMPAIGN -->
         <article class="hero-slide active">
-          <img
-            src="images/christmas-santa-jols.png"
-            alt="Santa presenting JOLS MEDIX Lungitox and EU Tea products"
+          <img src="images/christmas-santa-jols.png"
+            alt="Santa presenting JOLS MEDIX products"
             class="hero-image santa-image">
 
           <div class="hero-overlay"></div>
@@ -79,10 +74,8 @@
           </div>
         </article>
 
-        <!-- SLIDE 2: LUNGITOX -->
         <article class="hero-slide product-hero-slide">
-          <img
-            src="images/lungitox.jpg"
+          <img src="images/lungitox.jpg"
             alt="JOLS MEDIX Lungitox product package"
             class="hero-image">
 
@@ -92,9 +85,8 @@
             <span class="hero-kicker">JOLS MEDIX PRODUCT COLLECTION</span>
             <h2>Lungitox</h2>
             <p>Smokers Pride · 30 Tea Bags</p>
-            <a href="#order" class="hero-button" data-select-product="lungitox">
-              Order Lungitox
-            </a>
+            <a href="#order" class="hero-button"
+              data-select-product="lungitox">Order Lungitox</a>
           </div>
 
           <div class="hero-bottom-label">
@@ -103,10 +95,8 @@
           </div>
         </article>
 
-        <!-- SLIDE 3: EU TEA -->
         <article class="hero-slide product-hero-slide">
-          <img
-            src="images/eu-tea.jpg"
+          <img src="images/eu-tea.jpg"
             alt="JOLS MEDIX EU Tea product package"
             class="hero-image">
 
@@ -116,9 +106,8 @@
             <span class="hero-kicker">JOLS MEDIX PRODUCT COLLECTION</span>
             <h2>The EU Tea</h2>
             <p>Eliminate Ulcer · 150g Herbal Powder</p>
-            <a href="#order" class="hero-button" data-select-product="eu-tea">
-              Order EU Tea
-            </a>
+            <a href="#order" class="hero-button"
+              data-select-product="eu-tea">Order EU Tea</a>
           </div>
 
           <div class="hero-bottom-label">
@@ -134,21 +123,19 @@
           type="button" aria-label="Next slide">›</button>
 
         <div class="slide-dots" id="slide-dots">
-          <button class="slide-dot active" aria-label="Slide 1"></button>
-          <button class="slide-dot" aria-label="Slide 2"></button>
-          <button class="slide-dot" aria-label="Slide 3"></button>
+          <button class="slide-dot active" type="button" aria-label="Slide 1"></button>
+          <button class="slide-dot" type="button" aria-label="Slide 2"></button>
+          <button class="slide-dot" type="button" aria-label="Slide 3"></button>
         </div>
       </div>
     </section>
 
-    <!-- DELIVERY / PAYMENT STRIP -->
     <div class="service-strip">
       <span>✦ DELIVERY OPTIONS AVAILABLE</span>
       <span>✦ PAYMENT ON DELIVERY</span>
       <span>✦ ORDER CONFIRMATION BEFORE DISPATCH</span>
     </div>
 
-    <!-- PROMOTIONAL VIDEO: DIRECTLY AFTER HERO -->
     <section class="video-section" id="brand-video">
       <div class="video-heading">
         <span class="eyebrow">A CLOSER LOOK</span>
@@ -157,18 +144,14 @@
       </div>
 
       <div class="video-frame">
-        <video
-          id="jols-video"
-          controls
-          playsinline
-          preload="metadata"
-          poster="images/christmas-santa-jols.png">
+        <video id="jols-video" controls playsinline
+          preload="metadata" poster="images/christmas-santa-jols.png">
           <source src="videos/jols-ad-1.mp4" type="video/mp4">
+          Your browser does not support video playback.
         </video>
       </div>
     </section>
 
-    <!-- ONLY TWO PRODUCTS -->
     <section class="products-section" id="products">
       <div class="section-heading">
         <span class="eyebrow">THE JOLS MEDIX COLLECTION</span>
@@ -181,8 +164,7 @@
         <article class="product-card">
           <div class="product-photo">
             <img src="images/lungitox.jpg"
-              alt="Lungitox Smokers Pride, 30 tea bags"
-              loading="lazy">
+              alt="Lungitox Smokers Pride, 30 tea bags" loading="lazy">
             <span class="product-tag">JOLS MEDIX</span>
           </div>
 
@@ -193,10 +175,16 @@
             <p class="product-description">
               Explore Lungitox from the JOLS MEDIX product collection.
             </p>
+
             <div class="product-actions">
-              <span class="product-price" id="lungitox-price">Contact for price</span>
-              <button class="product-order"
-                type="button" data-order-product="lungitox">
+              <div class="product-price-block">
+                <span class="old-price">₦32,000</span>
+                <span class="product-price" id="lungitox-price">₦27,500</span>
+                <span class="sale-label">CHRISTMAS SALE</span>
+              </div>
+
+              <button class="product-order" type="button"
+                data-order-product="lungitox">
                 Order this product →
               </button>
             </div>
@@ -206,8 +194,7 @@
         <article class="product-card">
           <div class="product-photo">
             <img src="images/eu-tea.jpg"
-              alt="JOLS MEDIX EU Tea, 150g herbal powder"
-              loading="lazy">
+              alt="JOLS MEDIX EU Tea, 150g herbal powder" loading="lazy">
             <span class="product-tag">JOLS MEDIX</span>
           </div>
 
@@ -218,10 +205,16 @@
             <p class="product-description">
               Explore The EU Tea from the JOLS MEDIX product collection.
             </p>
+
             <div class="product-actions">
-              <span class="product-price" id="eu-tea-price">Contact for price</span>
-              <button class="product-order"
-                type="button" data-order-product="eu-tea">
+              <div class="product-price-block">
+                <span class="old-price">₦36,000</span>
+                <span class="product-price" id="eu-tea-price">₦27,500</span>
+                <span class="sale-label">CHRISTMAS SALE</span>
+              </div>
+
+              <button class="product-order" type="button"
+                data-order-product="eu-tea">
                 Order this product →
               </button>
             </div>
@@ -231,7 +224,6 @@
       </div>
     </section>
 
-    <!-- HOW TO ORDER -->
     <section class="how-section" id="how-to-order">
       <div class="section-heading">
         <span class="eyebrow">SIMPLE ORDERING</span>
@@ -260,7 +252,6 @@
       </div>
     </section>
 
-    <!-- ORDER FORM -->
     <section class="order-section" id="order">
       <div class="order-intro">
         <span class="eyebrow">CHRISTMAS BONANZA 2026</span>
@@ -331,8 +322,8 @@
             <label for="product-select">Select product *</label>
             <select id="product-select" name="product_id" required>
               <option value="">Choose a product</option>
-              <option value="lungitox">Lungitox — 30 Tea Bags</option>
-              <option value="eu-tea">The EU Tea — 150g</option>
+              <option value="lungitox">Lungitox — 30 Tea Bags — ₦27,500</option>
+              <option value="eu-tea">The EU Tea — 150g — ₦27,500</option>
             </select>
           </div>
           <div>
@@ -366,16 +357,16 @@
       </form>
     </section>
 
-    <!-- CONTACT -->
     <section class="contact-section" id="contact">
       <div>
         <span class="eyebrow">JOLS MEDIX</span>
         <h2>We're happy to assist.</h2>
         <p>Contact us for product and delivery enquiries.</p>
       </div>
-      <a href="https://wa.me/23408114298665"
+
+      <a href="https://wa.me/2348114298665"
         id="whatsapp-link" class="whatsapp-button"
-        target="_blank" rel="noopener">
+        target="_blank" rel="noopener noreferrer">
         <span>◉</span> Chat with us on WhatsApp
       </a>
     </section>
@@ -390,70 +381,42 @@
     <a href="#home">Back to top ↑</a>
   </footer>
 
-  
-<!-- JOLS MEDIX LIVE CUSTOMER PURCHASE NOTIFICATIONS -->
-<aside class="notification purchase-notification"
-  id="site-notification"
-  role="status"
-  aria-live="polite"
-  aria-hidden="true">
+  <!-- STANDALONE PROMOTIONAL POPUP -->
+  <aside class="notification purchase-notification"
+    id="site-notification"
+    role="status"
+    aria-live="polite"
+    aria-hidden="true">
 
-  <button type="button"
-    class="notification-close"
-    id="notification-close"
-    aria-label="Close notification">×</button>
+    <button type="button" class="notification-close"
+      id="notification-close" aria-label="Close notification">×</button>
 
-  <!-- CUSTOMER INFORMATION -->
-  <div class="notification-top">
+    <div class="notification-top">
+      <div class="purchase-product-icon"><span>✚</span></div>
 
-    <div class="purchase-product-icon">
-      <span>✚</span>
+      <div class="purchase-details">
+        <strong id="notification-title">JOLS MEDIX Store Update</strong>
+        <small>
+          <span class="verified-indicator">✦</span>
+          Christmas collection highlight
+        </small>
+      </div>
     </div>
 
-    <div class="purchase-details">
-      <strong id="notification-title">
-        Alex from Lagos
-      </strong>
+    <p class="purchase-message" id="notification-message">
+      Explore the JOLS MEDIX Christmas collection.
+    </p>
 
-      <small>
-        <span class="verified-indicator">✓</span>
-        Verified customer purchase
-      </small>
+    <div class="purchase-footer">
+      <div class="purchase-activity">
+        <span class="purchase-activity-dot"></span>
+        <span id="notification-time">Featured product</span>
+        <span class="purchase-separator">•</span>
+        <span id="notification-location">JOLS MEDIX</span>
+      </div>
+
+      <a href="#products" id="notification-link">View product →</a>
     </div>
-
-  </div>
-
-  <!-- PURCHASE DETAILS -->
-  <p class="purchase-message" id="notification-message">
-    Purchased <strong>3 quantities</strong> of
-    <strong>JOLS MEDIX Wellness Products</strong>.
-  </p>
-
-  <!-- PURCHASE FOOTER -->
-  <div class="purchase-footer">
-
-    <div class="purchase-activity">
-      <span class="purchase-activity-dot"></span>
-
-      <span id="notification-time">
-        1 minute ago
-      </span>
-
-      <span class="purchase-separator">•</span>
-
-      <span id="notification-location">
-        Lagos, Nigeria
-      </span>
-    </div>
-
-    <a href="#products"
-      id="notification-link">
-      View product →
-    </a>
-
-  </div>
-
-</aside>
-
+  </aside>
 </body>
 </html>
