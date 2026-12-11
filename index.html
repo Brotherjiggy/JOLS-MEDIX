@@ -390,26 +390,70 @@
     <a href="#home">Back to top ↑</a>
   </footer>
 
-  <!-- RECURRING PROMOTIONAL NOTIFICATION -->
-  <aside class="notification" id="site-notification"
-    role="status" aria-live="polite" aria-hidden="true">
-    <button type="button" class="notification-close"
-      id="notification-close" aria-label="Close notification">×</button>
+  
+<!-- JOLS MEDIX LIVE CUSTOMER PURCHASE NOTIFICATIONS -->
+<aside class="notification purchase-notification"
+  id="site-notification"
+  role="status"
+  aria-live="polite"
+  aria-hidden="true">
 
-    <div class="notification-top">
-      <span class="notification-icon">✦</span>
-      <div>
-        <strong id="notification-title">JOLS MEDIX</strong>
-        <small id="notification-time">Christmas Bonanza 2026</small>
-      </div>
+  <button type="button"
+    class="notification-close"
+    id="notification-close"
+    aria-label="Close notification">×</button>
+
+  <!-- CUSTOMER INFORMATION -->
+  <div class="notification-top">
+
+    <div class="purchase-product-icon">
+      <span>✚</span>
     </div>
 
-    <p id="notification-message">
-      Discover the JOLS MEDIX Christmas collection.
-    </p>
+    <div class="purchase-details">
+      <strong id="notification-title">
+        Alex from Lagos
+      </strong>
 
-    <a href="#products" id="notification-link">Explore products →</a>
-  </aside>
+      <small>
+        <span class="verified-indicator">✓</span>
+        Verified customer purchase
+      </small>
+    </div>
+
+  </div>
+
+  <!-- PURCHASE DETAILS -->
+  <p class="purchase-message" id="notification-message">
+    Purchased <strong>3 quantities</strong> of
+    <strong>JOLS MEDIX Wellness Products</strong>.
+  </p>
+
+  <!-- PURCHASE FOOTER -->
+  <div class="purchase-footer">
+
+    <div class="purchase-activity">
+      <span class="purchase-activity-dot"></span>
+
+      <span id="notification-time">
+        1 minute ago
+      </span>
+
+      <span class="purchase-separator">•</span>
+
+      <span id="notification-location">
+        Lagos, Nigeria
+      </span>
+    </div>
+
+    <a href="#products"
+      id="notification-link">
+      View product →
+    </a>
+
+  </div>
+
+</aside>
 
 </body>
 </html>
