@@ -804,83 +804,250 @@ button {
   font-size: 14px;
 }
 
-/* SMALL RECURRING NOTIFICATION */
-.notification {
+
+/* =========================================
+   JOLS MEDIX - LIVE PURCHASE NOTIFICATION
+========================================= */
+
+.purchase-notification {
   position: fixed;
-  z-index: 1000;
-  left: 18px;
-  bottom: 18px;
-  width: min(340px, calc(100vw - 36px));
-  padding: 17px 18px 16px;
-  border: 1px solid rgba(7,59,43,.12);
-  border-radius: 10px;
-  background: white;
-  box-shadow: 0 12px 45px rgba(0,0,0,.2);
+  bottom: 25px;
+  left: 22px;
+  z-index: 999999;
+
+  width: 340px;
+  max-width: calc(100vw - 32px);
+
+  padding: 16px 15px 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  background: #ffffff;
+  color: #202820;
+
+  border: 1px solid rgba(27, 112, 68, 0.12);
+  border-radius: 13px;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.10),
+    0 3px 10px rgba(0, 0, 0, 0.04);
+
+  font-family: inherit;
+
   opacity: 0;
   visibility: hidden;
-  transform: translateY(18px);
-  transition: opacity .35s ease, transform .35s ease, visibility .35s ease;
+  pointer-events: none;
+
+  transform: translate3d(-25px, 12px, 0);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(.2,.8,.2,1),
+    visibility 0.4s ease;
 }
 
-.notification.show {
+/* SHOW NOTIFICATION */
+
+.purchase-notification.show {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
 }
 
-.notification-top {
+/* TOP SECTION */
+
+.purchase-notification .notification-top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
+  padding-right: 20px;
 }
 
-.notification-icon {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: white;
-  background: var(--red);
-  font-size: 18px;
+/* PRODUCT ICON */
+
+.purchase-product-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eaf5ed;
+  color: #167443;
+
+  border-radius: 11px;
+
+  font-size: 25px;
+  font-weight: 700;
 }
 
-.notification-top strong {
-  display: block;
-  color: var(--green);
-  font-size: 12px;
+/* CUSTOMER DETAILS */
+
+.purchase-notification .purchase-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
-.notification-top small {
-  display: block;
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 9px;
+.purchase-notification .purchase-details strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #202820;
+  letter-spacing: -0.2px;
 }
 
-.notification > p {
-  margin: 12px 20px 11px 0;
-  color: var(--ink);
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.notification > a {
-  color: var(--red);
+.purchase-notification .purchase-details small {
   font-size: 10px;
-  font-weight: 800;
+  color: #818981;
 }
 
-.notification-close {
-  position: absolute;
-  top: 8px;
-  right: 11px;
-  border: 0;
-  color: #8a918c;
-  background: transparent;
-  font-size: 21px;
+/* VERIFIED INDICATOR */
+
+.verified-indicator {
+  color: #16834d;
+  font-weight: 800;
+  margin-right: 3px;
 }
+
+/* PURCHASE MESSAGE */
+
+.purchase-notification .purchase-message {
+  margin: 0;
+  padding: 0;
+
+  font-size: 12px;
+  line-height: 1.65;
+  color: #555f57;
+}
+
+.purchase-notification .purchase-message strong {
+  color: #243329;
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+.purchase-notification .purchase-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  border-top: 1px solid #edf0ed;
+  padding-top: 11px;
+}
+
+/* TIME AND LOCATION */
+
+.purchase-activity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  font-size: 10px;
+  color: #858d86;
+}
+
+.purchase-activity-dot {
+  width: 7px;
+  height: 7px;
+  background: #22a365;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(34, 163, 101, 0.10);
+}
+
+.purchase-separator {
+  color: #c1c8c2;
+}
+
+/* VIEW PRODUCT LINK */
+
+.purchase-notification #notification-link {
+  flex-shrink: 0;
+  color: #167443;
+
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.purchase-notification #notification-link:hover {
+  color: #0b5030;
+  text-decoration: underline;
+}
+
+/* CLOSE BUTTON */
+
+.purchase-notification .notification-close {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+
+  color: #a1aaa2;
+  font-size: 19px;
+  line-height: 1;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.purchase-notification .notification-close:hover {
+  color: #202820;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  .purchase-notification {
+    left: 12px;
+    bottom: 14px;
+
+    width: calc(100vw - 24px);
+    max-width: 360px;
+
+    padding: 14px 13px 12px;
+    border-radius: 12px;
+  }
+
+  .purchase-notification .purchase-details strong {
+    font-size: 12px;
+  }
+
+  .purchase-notification .purchase-message {
+    font-size: 11px;
+  }
+
+  .purchase-activity {
+    font-size: 9px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .purchase-notification {
+    transition: none;
+  }
+}
+
 
 @media (max-width: 850px) {
   .header { padding: 0 5%; }
