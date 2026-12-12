@@ -463,8 +463,9 @@ function initializeNotifications() {
 }
 
 
+
 /* ==========================================
-   6. ORDER FORM
+   6. ORDER FORM + PREMIUM CONFIRMATION
    ========================================== */
 
 function initializeOrderForm() {
@@ -484,7 +485,7 @@ function initializeOrderForm() {
 
     if (!supabaseClient) {
       message.textContent =
-        "Online ordering is not connected yet. Please contact JOLS MEDIX on WhatsApp.";
+        "Online ordering is unavailable. Please contact JOLS MEDIX on WhatsApp.";
 
       message.classList.add("error");
       return;
@@ -501,9 +502,7 @@ function initializeOrderForm() {
     const quantity = Number(formData.get("quantity"));
 
     if (!product) {
-      message.textContent =
-        "Please select a valid product.";
-
+      message.textContent = "Please select a valid product.";
       message.classList.add("error");
       return;
     }
@@ -557,7 +556,7 @@ function initializeOrderForm() {
     };
 
     submitButton.disabled = true;
-    submitButton.textContent = "Submitting...";
+    submitButton.textContent = "Submitting your order...";
 
     try {
       const { error } = await supabaseClient
@@ -566,10 +565,9 @@ function initializeOrderForm() {
 
       if (error) throw error;
 
-      message.textContent =
-        "Thank you! Your order has been submitted. JOLS MEDIX will contact you to confirm the details.";
+      /* ORDER SUCCESSFUL */
 
-      message.classList.add("success");
+      const orderTotal = product.salePrice * quantity;
 
       form.reset();
 
@@ -579,20 +577,24 @@ function initializeOrderForm() {
         quantityInput.value = "1";
       }
 
+      message.textContent = "";
+      message.className = "form-message";
+
+      showOrderConfirmation({
+        customer: order.customer_name,
+        phone: order.phone,
+        product: product.name,
+        quantity: quantity,
+        total: orderTotal
+      });
+
     } catch (error) {
-  console.error("Order submission error:", error);
+      console.error("Order submission error:", error);
 
-  const details = [
-    error.message,
-    error.details,
-    error.hint,
-    error.code
-  ].filter(Boolean).join(" | ");
+      message.textContent =
+        "Your order could not be submitted. Please try again or contact us on WhatsApp.";
 
-  message.textContent =
-    "Order submission failed: " + (details || "Unknown Supabase error");
-
-  message.classList.add("error");
+      message.classList.add("error");
 
     } finally {
       submitButton.disabled = false;
@@ -600,6 +602,164 @@ function initializeOrderForm() {
     }
   });
 }
+
+
+/* ==========================================
+   7. PREMIUM ORDER SUCCESS PAGE
+   ========================================== */
+
+function showOrderConfirmation(order) {
+  const oldScreen = $("jols-order-success");
+
+  if (oldScreen) oldScreen.remove();
+
+  const formatMoney = (amount) =>
+    new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: "NGN",
+      maximumFractionDigits: 0
+    }).format(amount);
+
+  const safe = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]
+    );
+
+  const screen = document.createElement("div");
+
+  screen.id = "jols-order-success";
+  screen.className = "jols-success-screen";
+
+  screen.innerHTML = `
+    <div class="jols-success-decoration decoration-one"></div>
+    <div class="jols-success-decoration decoration-two"></div>
+
+    <div class="jols-success-content">
+
+      <div class="jols-success-brand">
+        <span class="jols-success-brand-mark">J</span>
+        <span>JOLS <strong>MEDIX</strong></span>
+      </div>
+
+      <div class="jols-success-card">
+
+        <div class="jols-success-icon">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="29"/>
+            <path d="M19 32.5 L27.5 41 L45 23"/>
+          </svg>
+        </div>
+
+        <span class="jols-success-eyebrow">
+          ORDER SUCCESSFULLY RECEIVED
+        </span>
+
+        <h1>
+          Thank you,<br>
+          <em>${safe(order.customer)}!</em>
+        </h1>
+
+        <p class="jols-success-message">
+          Your order means a lot to us. We've successfully
+          received your details and our team will be in touch
+          to confirm your order and delivery arrangements.
+        </p>
+
+        <div class="jols-success-divider"></div>
+
+        <div class="jols-receipt-heading">
+          <span>YOUR ORDER SUMMARY</span>
+          <span class="jols-pending-badge">
+            Awaiting confirmation
+          </span>
+        </div>
+
+        <div class="jols-receipt-row">
+          <span>Product</span>
+          <strong>${safe(order.product)}</strong>
+        </div>
+
+        <div class="jols-receipt-row">
+          <span>Quantity</span>
+          <strong>${order.quantity}</strong>
+        </div>
+
+        <div class="jols-receipt-row jols-receipt-total">
+          <span>Order total</span>
+          <strong>${formatMoney(order.total)}</strong>
+        </div>
+
+        <div class="jols-success-reminder">
+          <span class="jols-reminder-icon">✦</span>
+          <p>
+            <strong>What's next?</strong>
+            Keep your phone nearby. Our team will contact
+            you to confirm your order and delivery details.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="jols-success-home"
+          id="jols-success-home"
+        >
+          Continue exploring JOLS MEDIX
+          <span>→</span>
+        </button>
+
+        <a
+          class="jols-success-whatsapp"
+          href="https://wa.me/2348114298665?text=${encodeURIComponent(
+            "Hello JOLS MEDIX, I have just submitted an order for " +
+            order.product +
+            ". Please help me confirm my order."
+          )}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Have a question? Chat with our team
+        </a>
+
+      </div>
+
+      <p class="jols-success-footer">
+        THANK YOU FOR CHOOSING JOLS MEDIX
+        <span>♥</span>
+      </p>
+
+    </div>
+  `;
+
+  document.body.appendChild(screen);
+
+  document.body.style.overflow = "hidden";
+
+  requestAnimationFrame(() => {
+    screen.classList.add("visible");
+  });
+
+  $("jols-success-home").addEventListener("click", () => {
+    screen.classList.remove("visible");
+
+    setTimeout(() => {
+      screen.remove();
+      document.body.style.overflow = "";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }, 300);
+  });
+}
+
 
 
 /* ==========================================
