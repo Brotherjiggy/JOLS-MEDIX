@@ -580,12 +580,19 @@ function initializeOrderForm() {
       }
 
     } catch (error) {
-      console.error("Order submission error:", error);
+  console.error("Order submission error:", error);
 
-      message.textContent =
-        "Your order could not be submitted. Please try again or contact us on WhatsApp.";
+  const details = [
+    error.message,
+    error.details,
+    error.hint,
+    error.code
+  ].filter(Boolean).join(" | ");
 
-      message.classList.add("error");
+  message.textContent =
+    "Order submission failed: " + (details || "Unknown Supabase error");
+
+  message.classList.add("error");
 
     } finally {
       submitButton.disabled = false;
