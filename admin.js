@@ -1,9 +1,10 @@
 
 /* ==========================================
    JOLS MEDIX ADMIN DASHBOARD
+   Supabase + Realtime Order Updates
    ========================================== */
 
-/* EXISTING SUPABASE PROJECT SETTINGS */
+/* SUPABASE PROJECT SETTINGS */
 const SUPABASE_URL =
   "https://zyzowqlvuundcsyfoepu.supabase.co";
 
@@ -36,8 +37,12 @@ const orderDetails = $("order-details");
 const searchInput = $("search-orders");
 const statusFilter = $("status-filter");
 
+/* APPLICATION STATE */
 let allOrders = [];
 let selectedOrder = null;
+
+let ordersChannel = null;
+let refreshTimer = null;
 
 /* AVAILABLE ORDER STATUSES */
 const STATUSES = [
@@ -55,6 +60,8 @@ const STATUSES = [
    ========================================== */
 
 function showMessage(element, text, type = "") {
+  if (!element) return;
+
   element.textContent = text;
   element.className = "message";
 
@@ -125,38 +132,200 @@ async function checkAdmin(user) {
 
 
 /* ==========================================
-   5. SHOW DASHBOARD
+   5. STOP REALTIME AND AUTO REFRESH
    ========================================== */
 
-async function showDashboard(user) {
-  const isAdmin = await checkAdmin(user);
-
-  if (!isAdmin) {
-    await db.auth.signOut();
-
-    loginSection.classList.remove("hidden");
-    dashboardSection.classList.add("hidden");
-
-    showMessage(
-      loginMessage,
-      "Access denied. This account is not authorized as an administrator.",
-      "error"
-    );
-
-    return;
+async function stopLiveUpdates() {
+  if (refreshTimer) {
+    clearInterval(refreshTimer);
+    refreshTimer = null;
   }
 
-  $("admin-email-display").textContent = user.email || "";
+  if (ordersChannel) {
+    const channelToRemove = ordersChannel;
+    ordersChannel = null;
 
-  loginSection.classList.add("hidden");
-  dashboardSection.classList.remove("hidden");
-
-  await loadOrders();
+    try {
+      await db.removeChannel(channelToRemove);
+    } catch (error) {
+      console.error("Realtime cleanup error:", error);
+    }
+  }
 }
 
 
 /* ==========================================
-   6. LOGIN
+   6. REALTIME ORDER SUBSCRIPTION
+   ========================================== */
+
+async function subscribeToOrderChanges() {
+  /* Prevent duplicate subscriptions */
+  if (ordersChannel) {
+    await stopLiveUpdates();
+  }
+
+  ordersChannel = db
+    .channel("jols-medix-live-orders")
+
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "orders"
+      },
+      async (payload) => {
+        console.log(
+          "JOLS MEDIX database change:",
+          payload.eventType,
+          payload
+        );
+
+        /* Refresh dashboard data without
+           showing the ordinary loading message. */
+        await loadOrders(false);
+
+        if (payload.eventType === "INSERT") {
+          showMessage(
+            ordersMessage,
+            "New customer order received! Dashboard updated.",
+            "success"
+          );
+
+          console.log(
+            "New customer order:",
+            payload.new
+          );
+        }
+
+        if (payload.eventType === "UPDATE") {
+          showMessage(
+            ordersMessage,
+            "Order information updated successfully.",
+            "success"
+          );
+        }
+
+        if (payload.eventType === "DELETE") {
+          showMessage(
+            ordersMessage,
+            "An order was removed. Dashboard updated.",
+            "success"
+          );
+        }
+      }
+    )
+
+    .subscribe((status, error) => {
+      console.log("Realtime connection:", status);
+
+      if (status === "SUBSCRIBED") {
+        console.log(
+          "JOLS MEDIX live order updates connected."
+        );
+      }
+
+      if (
+        status === "CHANNEL_ERROR" ||
+        status === "TIMED_OUT"
+      ) {
+        console.error(
+          "Realtime connection problem:",
+          error
+        );
+
+        showMessage(
+          ordersMessage,
+          "Live updates are unavailable. Automatic refresh is still active.",
+          "error"
+        );
+      }
+
+      if (status === "CLOSED") {
+        console.warn(
+          "Realtime order subscription closed."
+        );
+      }
+    });
+}
+
+
+/* ==========================================
+   7. START AUTOMATIC REFRESH FALLBACK
+   ========================================== */
+
+function startAutomaticRefresh() {
+  if (refreshTimer) {
+    clearInterval(refreshTimer);
+  }
+
+  /* Backup refresh every 60 seconds.
+     Realtime updates remain the primary method. */
+
+  refreshTimer = setInterval(() => {
+    loadOrders(false);
+  }, 60000);
+}
+
+
+/* ==========================================
+   8. SHOW DASHBOARD
+   ========================================== */
+
+async function showDashboard(user) {
+  try {
+    const isAdmin = await checkAdmin(user);
+
+    if (!isAdmin) {
+      await stopLiveUpdates();
+      await db.auth.signOut();
+
+      loginSection.classList.remove("hidden");
+      dashboardSection.classList.add("hidden");
+
+      showMessage(
+        loginMessage,
+        "Access denied. This account is not authorized as an administrator.",
+        "error"
+      );
+
+      return;
+    }
+
+    $("admin-email-display").textContent =
+      user.email || "";
+
+    loginSection.classList.add("hidden");
+    dashboardSection.classList.remove("hidden");
+
+    /* Load existing orders first */
+    await loadOrders();
+
+    /* Connect live database updates */
+    await subscribeToOrderChanges();
+
+    /* Start backup refresh */
+    startAutomaticRefresh();
+
+  } catch (error) {
+    console.error(
+      "Dashboard initialization failed:",
+      error
+    );
+
+    await stopLiveUpdates();
+
+    showMessage(
+      loginMessage,
+      error.message || "Unable to open the admin dashboard.",
+      "error"
+    );
+  }
+}
+
+
+/* ==========================================
+   9. LOGIN
    ========================================== */
 
 loginForm.addEventListener("submit", async (event) => {
@@ -173,6 +342,7 @@ loginForm.addEventListener("submit", async (event) => {
       "Enter your email and password.",
       "error"
     );
+
     return;
   }
 
@@ -180,10 +350,11 @@ loginForm.addEventListener("submit", async (event) => {
   loginButton.textContent = "Signing in...";
 
   try {
-    const { data, error } = await db.auth.signInWithPassword({
-      email,
-      password
-    });
+    const { data, error } =
+      await db.auth.signInWithPassword({
+        email,
+        password
+      });
 
     if (error) throw error;
 
@@ -206,19 +377,21 @@ loginForm.addEventListener("submit", async (event) => {
 
 
 /* ==========================================
-   7. LOAD ORDERS FROM SUPABASE
+   10. LOAD ORDERS FROM SUPABASE
    ========================================== */
 
-async function loadOrders() {
-  showMessage(ordersMessage, "Loading orders...");
+async function loadOrders(showResultMessage = true) {
+  if (showResultMessage) {
+    showMessage(ordersMessage, "Loading orders...");
 
-  ordersBody.innerHTML = `
-    <tr>
-      <td colspan="7" class="empty-cell">
-        Loading orders...
-      </td>
-    </tr>
-  `;
+    ordersBody.innerHTML = `
+      <tr>
+        <td colspan="7" class="empty-cell">
+          Loading orders...
+        </td>
+      </tr>
+    `;
+  }
 
   try {
     const { data, error } = await db
@@ -230,27 +403,48 @@ async function loadOrders() {
 
     allOrders = data || [];
 
+    /* Keep the selected order details current */
+    if (selectedOrder) {
+      const updatedSelectedOrder = allOrders.find(
+        (order) =>
+          String(order.id) === String(selectedOrder.id)
+      );
+
+      if (updatedSelectedOrder) {
+        selectedOrder = updatedSelectedOrder;
+        showOrderDetails(updatedSelectedOrder);
+      } else {
+        selectedOrder = null;
+        orderDetails.textContent = "No order selected.";
+        orderDetails.classList.add("empty-details");
+      }
+    }
+
     updateStatistics();
     renderOrders();
 
-    showMessage(
-      ordersMessage,
-      allOrders.length
-        ? "Orders loaded successfully."
-        : "No customer orders have been submitted yet.",
-      allOrders.length ? "success" : ""
-    );
+    if (showResultMessage) {
+      showMessage(
+        ordersMessage,
+        allOrders.length
+          ? "Orders loaded successfully."
+          : "No customer orders have been submitted yet.",
+        allOrders.length ? "success" : ""
+      );
+    }
 
   } catch (error) {
     console.error("Loading orders failed:", error);
 
-    ordersBody.innerHTML = `
-      <tr>
-        <td colspan="7" class="empty-cell">
-          Unable to load orders. Check your database permissions.
-        </td>
-      </tr>
-    `;
+    if (showResultMessage) {
+      ordersBody.innerHTML = `
+        <tr>
+          <td colspan="7" class="empty-cell">
+            Unable to load orders. Check your database permissions.
+          </td>
+        </tr>
+      `;
+    }
 
     showMessage(
       ordersMessage,
@@ -262,7 +456,7 @@ async function loadOrders() {
 
 
 /* ==========================================
-   8. DASHBOARD STATISTICS
+   11. DASHBOARD STATISTICS
    ========================================== */
 
 function updateStatistics() {
@@ -284,7 +478,7 @@ function updateStatistics() {
 
 
 /* ==========================================
-   9. FILTER AND SEARCH
+   12. FILTER AND SEARCH
    ========================================== */
 
 function getFilteredOrders() {
@@ -315,7 +509,7 @@ function getFilteredOrders() {
 
 
 /* ==========================================
-   10. DISPLAY ORDERS
+   13. DISPLAY ORDERS
    ========================================== */
 
 function renderOrders() {
@@ -335,6 +529,7 @@ function renderOrders() {
 
   ordersBody.innerHTML = orders.map((order) => {
     const id = escapeHTML(order.id);
+
     const status = STATUSES.includes(order.status)
       ? order.status
       : "pending";
@@ -406,7 +601,7 @@ function renderOrders() {
 
 
 /* ==========================================
-   11. SAVE ORDER STATUS
+   14. SAVE ORDER STATUS
    ========================================== */
 
 async function updateOrderStatus(orderId, button) {
@@ -424,6 +619,7 @@ async function updateOrderStatus(orderId, button) {
       "Invalid order status.",
       "error"
     );
+
     return;
   }
 
@@ -482,7 +678,7 @@ async function updateOrderStatus(orderId, button) {
 
 
 /* ==========================================
-   12. DISPLAY FULL ORDER DETAILS
+   15. DISPLAY FULL ORDER DETAILS
    ========================================== */
 
 function showOrderDetails(order) {
@@ -516,7 +712,7 @@ function showOrderDetails(order) {
 
 
 /* ==========================================
-   13. TABLE BUTTON EVENTS
+   16. TABLE BUTTON EVENTS
    ========================================== */
 
 ordersBody.addEventListener("click", async (event) => {
@@ -539,7 +735,7 @@ ordersBody.addEventListener("click", async (event) => {
     if (order) {
       showOrderDetails(order);
 
-      $("order-details").scrollIntoView({
+      orderDetails.scrollIntoView({
         behavior: "smooth",
         block: "center"
       });
@@ -549,7 +745,7 @@ ordersBody.addEventListener("click", async (event) => {
 
 
 /* ==========================================
-   14. SEARCH AND FILTER EVENTS
+   17. SEARCH AND FILTER EVENTS
    ========================================== */
 
 searchInput.addEventListener("input", renderOrders);
@@ -558,21 +754,27 @@ statusFilter.addEventListener("change", renderOrders);
 
 
 /* ==========================================
-   15. REFRESH ORDERS
+   18. MANUAL REFRESH
    ========================================== */
 
-refreshButton.addEventListener("click", loadOrders);
+refreshButton.addEventListener("click", () => {
+  loadOrders();
+});
 
 
 /* ==========================================
-   16. LOGOUT
+   19. LOGOUT
    ========================================== */
 
 logoutButton.addEventListener("click", async () => {
   logoutButton.disabled = true;
 
   try {
-    await db.auth.signOut();
+    await stopLiveUpdates();
+
+    const { error } = await db.auth.signOut();
+
+    if (error) throw error;
 
     allOrders = [];
     selectedOrder = null;
@@ -581,10 +783,22 @@ logoutButton.addEventListener("click", async () => {
     loginSection.classList.remove("hidden");
 
     loginForm.reset();
+
     orderDetails.textContent = "No order selected.";
+    orderDetails.classList.add("empty-details");
+
+    ordersBody.innerHTML = "";
+
+    showMessage(ordersMessage, "");
 
   } catch (error) {
     console.error("Logout error:", error);
+
+    showMessage(
+      ordersMessage,
+      error.message || "Could not log out.",
+      "error"
+    );
 
   } finally {
     logoutButton.disabled = false;
@@ -593,7 +807,7 @@ logoutButton.addEventListener("click", async () => {
 
 
 /* ==========================================
-   17. RESTORE EXISTING SESSION
+   20. RESTORE EXISTING SESSION
    ========================================== */
 
 async function initializeAdmin() {
@@ -619,13 +833,21 @@ async function initializeAdmin() {
 
 
 /* ==========================================
-   18. AUTHENTICATION STATE
+   21. AUTHENTICATION STATE
    ========================================== */
 
 db.auth.onAuthStateChange((event, session) => {
   if (event === "SIGNED_OUT") {
+    void stopLiveUpdates();
+
+    allOrders = [];
+    selectedOrder = null;
+
     dashboardSection.classList.add("hidden");
     loginSection.classList.remove("hidden");
+
+    orderDetails.textContent = "No order selected.";
+    orderDetails.classList.add("empty-details");
   }
 });
 
