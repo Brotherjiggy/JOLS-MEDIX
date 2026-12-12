@@ -1209,3 +1209,350 @@ button {
   .product-actions { align-items: flex-start; flex-direction: column; }
   .product-order { width: 100%; }
 }
+
+/* ==========================================
+   JOLS MEDIX PREMIUM ORDER CONFIRMATION
+   ========================================== */
+
+.jols-success-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(196, 151, 83, 0.13),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 90%,
+      rgba(24, 91, 65, 0.15),
+      transparent 35%
+    ),
+    #f7f5ed;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+
+.jols-success-screen.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.jols-success-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 590px;
+  margin: auto;
+  text-align: center;
+}
+
+.jols-success-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  color: #183f30;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.jols-success-brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #183f30;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.jols-success-card {
+  padding: 42px 42px 35px;
+  border: 1px solid rgba(192, 155, 99, .25);
+  border-radius: 19px;
+  background: #fffefa;
+  box-shadow: 0 25px 80px rgba(25, 48, 35, .10);
+}
+
+.jols-success-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 24px;
+}
+
+.jols-success-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #27744d;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jols-success-icon svg circle {
+  fill: #e8f3e9;
+  stroke: #27744d;
+  stroke-dasharray: 190;
+  stroke-dashoffset: 190;
+  animation: jols-circle-draw .8s ease forwards;
+}
+
+.jols-success-icon svg path {
+  stroke-dasharray: 45;
+  stroke-dashoffset: 45;
+  animation: jols-check-draw .55s .55s ease forwards;
+}
+
+@keyframes jols-circle-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes jols-check-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.jols-success-eyebrow {
+  display: block;
+  color: #9a7541;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  margin-bottom: 15px;
+}
+
+.jols-success-card h1 {
+  color: #183f30;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 6vw, 48px);
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 0 0 17px;
+}
+
+.jols-success-card h1 em {
+  color: #ad8750;
+  font-weight: 400;
+}
+
+.jols-success-message {
+  max-width: 420px;
+  margin: 0 auto;
+  color: #737b72;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.jols-success-divider {
+  height: 1px;
+  margin: 29px 0 23px;
+  background: #e9e6dc;
+}
+
+.jols-receipt-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 19px;
+  text-align: left;
+}
+
+.jols-receipt-heading > span:first-child {
+  color: #183f30;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.jols-pending-badge {
+  padding: 7px 10px;
+  border-radius: 30px;
+  background: #f8f0df;
+  color: #98713a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.jols-receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eeece5;
+  text-align: left;
+  color: #858b82;
+  font-size: 13px;
+}
+
+.jols-receipt-row strong {
+  max-width: 65%;
+  color: #263e31;
+  text-align: right;
+  font-size: 13px;
+}
+
+.jols-receipt-total {
+  padding-top: 18px;
+  border-bottom: none;
+  color: #183f30;
+  font-weight: 700;
+}
+
+.jols-receipt-total strong {
+  color: #a47a3e;
+  font-size: 20px;
+}
+
+.jols-success-reminder {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 17px 0 25px;
+  padding: 16px;
+  border-radius: 11px;
+  background: #f0f5ed;
+  text-align: left;
+}
+
+.jols-reminder-icon {
+  color: #b18a4e;
+  font-size: 22px;
+}
+
+.jols-success-reminder p {
+  margin: 0;
+  color: #68776a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.jols-success-reminder strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #183f30;
+  font-size: 13px;
+}
+
+.jols-success-home {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #183f30;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .25s, transform .25s;
+}
+
+.jols-success-home:hover {
+  background: #285b43;
+  transform: translateY(-2px);
+}
+
+.jols-success-home span {
+  font-size: 20px;
+}
+
+.jols-success-whatsapp {
+  display: inline-block;
+  margin-top: 19px;
+  color: #55705d;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.jols-success-footer {
+  margin-top: 25px;
+  color: #8b927f;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.jols-success-footer span {
+  color: #b28b50;
+  margin-left: 5px;
+}
+
+.jols-success-decoration {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(180, 144, 89, .15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.decoration-one {
+  top: -110px;
+  left: -90px;
+}
+
+.decoration-two {
+  right: -110px;
+  bottom: -110px;
+  width: 300px;
+  height: 300px;
+}
+
+@media (max-width: 550px) {
+  .jols-success-screen {
+    align-items: flex-start;
+    padding: 24px 13px;
+  }
+
+  .jols-success-brand {
+    margin-bottom: 19px;
+  }
+
+  .jols-success-card {
+    padding: 32px 20px 27px;
+    border-radius: 15px;
+  }
+
+  .jols-success-icon {
+    width: 67px;
+    height: 67px;
+  }
+
+  .jols-success-message {
+    font-size: 13px;
+  }
+
+  .jols-receipt-row {
+    font-size: 12px;
+  }
+
+  .jols-receipt-row strong {
+    font-size: 12px;
+  }
+
+  .jols-receipt-total strong {
+    font-size: 18px;
+  }
+}
+
