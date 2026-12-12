@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>JOLS MEDIX | Admin Dashboard</title>
+
+  <link rel="stylesheet" href="admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+  <div class="admin-shell">
+
+    <!-- LOGIN -->
+    <section id="login-section" class="login-section">
+
+      <div class="login-card">
+
+        <div class="brand-symbol">JM</div>
+
+        <p class="eyebrow">JOLS MEDIX</p>
+
+        <h1>Admin sign in</h1>
+
+        <p class="muted">
+          Sign in to manage customer orders.
+        </p>
+
+        <form id="login-form">
+
+          <label for="admin-email">Email address</label>
+          <input
+            id="admin-email"
+            type="email"
+            autocomplete="username"
+            required
+            placeholder="Admin email"
+          >
+
+          <label for="admin-password">Password</label>
+          <input
+            id="admin-password"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="Your password"
+          >
+
+          <button id="login-button" type="submit">
+            Sign in
+          </button>
+
+          <p id="login-message" class="message"></p>
+
+        </form>
+
+        <a href="index.html" class="back-link">
+          ← Return to website
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboard-section" class="dashboard-section hidden">
+
+      <header class="topbar">
+
+        <div class="topbar-brand">
+          <div class="brand-symbol">JM</div>
+
+          <div>
+            <strong>JOLS MEDIX</strong>
+            <small>Administration</small>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="admin-email-display"></span>
+
+          <button id="refresh-button" class="secondary-button">
+            Refresh
+          </button>
+
+          <button id="logout-button" class="logout-button">
+            Logout
+          </button>
+        </div>
+
+      </header>
+
+
+      <main class="dashboard-content">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ORDER MANAGEMENT</p>
+            <h1>Dashboard</h1>
+            <p class="muted">
+              View and manage customer orders.
+            </p>
+          </div>
+        </div>
+
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <span>Total orders</span>
+            <strong id="total-orders">0</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>Pending</span>
+            <strong id="pending-orders">0</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>Processing</span>
+            <strong id="processing-orders">0</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>Delivered</span>
+            <strong id="delivered-orders">0</strong>
+          </article>
+
+        </div>
+
+
+        <!-- ORDER TABLE -->
+        <section class="orders-panel">
+
+          <div class="orders-heading">
+
+            <div>
+              <h2>Customer orders</h2>
+              <p class="muted">
+                Orders submitted through your website.
+              </p>
+            </div>
+
+            <span id="orders-count" class="orders-count">
+              0 orders
+            </span>
+
+          </div>
+
+
+          <div class="filters">
+
+            <input
+              type="search"
+              id="search-orders"
+              placeholder="Search customer, phone or product..."
+            >
+
+            <select id="status-filter">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+
+          </div>
+
+
+          <div id="orders-message" class="message"></div>
+
+          <div class="table-wrapper">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="orders-table-body">
+                <tr>
+                  <td colspan="7" class="empty-cell">
+                    Loading orders...
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+
+        <!-- ORDER DETAILS -->
+        <section class="details-panel">
+
+          <div class="details-heading">
+            <div>
+              <h2>Order details</h2>
+              <p class="muted">
+                Select an order to view its full information.
+              </p>
+            </div>
+          </div>
+
+          <div id="order-details" class="order-details empty-details">
+            No order selected.
+          </div>
+
+        </section>
+
+      </main>
+
+      <footer class="admin-footer">
+        JOLS MEDIX Administration
+      </footer>
+
+    </section>
+
+  </div>
+
+</body>
+</html>
